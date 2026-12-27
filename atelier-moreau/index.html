@@ -57,10 +57,20 @@
       position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 70px; padding: 10px 0; }
-    .brand { display: flex; flex-direction: column; }
-    .brand-name { font-family: var(--display); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; color: var(--dark); }
-    .brand-sub { font-size: 0.72rem; color: var(--ink-muted); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 10px 0; flex-wrap: nowrap; }
+    .brand { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand-name { font-family: var(--display); font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobile-menu-btn {
+      display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--dark); flex-shrink: 0;
+    }
+    .mobile-nav-panel {
+      display: none; flex-direction: column; gap: 2px; padding: 10px 18px 16px;
+      background: rgba(255, 255, 255, 0.98); border-top: 1px solid var(--border);
+    }
+    .mobile-nav-panel.open { display: flex; }
+    .mobile-nav-panel a { padding: 10px 4px; font-size: 0.92rem; font-weight: 500; color: var(--dark); border-bottom: 1px solid var(--border); }
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a { font-size: 0.84rem; font-weight: 500; color: var(--ink-muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--dark); }
@@ -214,6 +224,7 @@
     .proto-close { width: 28px; height: 28px; border-radius: 50%; color: rgba(255,255,255,0.7); }
     @media (max-width: 980px) {
       .nav-links, .phone-link { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
       .hero-grid, .calc-shell, .services-grid, .reviews-grid, .cta-band { grid-template-columns: 1fr; }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-float-card { left: 12px; bottom: 12px; }
@@ -228,7 +239,11 @@
         display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
         background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); padding: 10px 14px; border-top: 1px solid var(--border);
       }
-      .brand-name { font-size: 0.96rem; line-height: 1.15; }
+      .header-inner { min-height: 58px; padding: 8px 0; gap: 8px; }
+      .header-actions { gap: 6px; flex-shrink: 0; }
+      .header-actions .open-callback-btn { padding: 8px 11px !important; font-size: 0.76rem !important; white-space: nowrap; }
+      .brand-name { font-size: 0.94rem; line-height: 1.15; }
+      .brand-sub { font-size: 0.66rem; }
       .proto-bar { bottom: 66px; border-radius: 14px; left: 10px; right: 10px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 9px 12px; font-size: 0.74rem; }
     }
   </style>
@@ -246,9 +261,19 @@
       </nav>
       <div class="header-actions">
         <a id="headerPhone" href="" class="phone-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span id="headerPhoneText"></span></a>
-        <button class="btn btn-primary open-callback-btn" style="padding: 10px 16px; font-size: 0.82rem;">Rappel 15 min</button>
+        <button class="btn btn-primary open-callback-btn" style="padding: 10px 16px; font-size: 0.82rem; white-space: nowrap;">Rappel 15 min</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Navigation mobile">
+      <a href="#devis">Devis 30 sec</a>
+      <a href="#realisations">Avant / Après</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">FAQ</a>
+    </nav>
   </header>
   <main>
     <section class="hero">
@@ -394,7 +419,7 @@
   <!-- Honest Prototype Floating Bar -->
   <div class="proto-bar" id="protoBar">
     <span id="protoBarText" style="color:rgba(255,255,255,0.82);"></span>
-    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;"><button class="proto-cta" id="openCreatorModal">Ce site vous plaît ? Parlons-en</button><button class="proto-close" id="closeProtoBar">×</button></div>
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;"><a class="proto-cta" id="protoEmailCta" href="#">Ce site vous plaît ? Parlons-en</a><button class="proto-close" id="closeProtoBar">×</button></div>
   </div>
   <div class="modal-backdrop" id="creatorModal">
     <div class="modal-card">
@@ -407,7 +432,7 @@
     </div>
   </div>
   <script id="demo-config">
-    window.DEMO_CONFIG = {"template": "service-local", "slug": "sample-renov-lyon", "business": {"name": "Atelier Moreau Rénovation", "trade": "Rénovation intérieure & tous corps d'état", "city": "Lyon & Métropole", "address": "24 Rue Garibaldi, 69006 Lyon, France", "phoneDisplay": "04 72 55 01 88", "phoneHref": "+33472550188", "whatsappNumber": "33472550188", "email": "contact@ateliermoreau-lyon.fr", "hours": "Lun – Sam · 8h00 – 19h00", "currency": "€", "currencyPosition": "after", "locale": "fr-FR"}, "theme": {"accent": "#C25E28", "accentDark": "#9A471A"}, "rating": {"score": "4,9", "count": 186, "source": "avis Google"}, "hero": {"badge": "Garantie décennale · Visite technique offerte sous 48h", "headline": "Vos travaux de rénovation, livrés à la date promise et au prix signé.", "subtitle": "Cuisine, salle de bain ou rénovation complète d'appartement à Lyon. Un seul interlocuteur, des finitions d'architecte et un devis transparent en 30 secondes.", "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85", "imageAlt": "Intérieur rénové par Atelier Moreau à Lyon", "floatingStatValue": "420+", "floatingStatLabel": "Chantiers livrés depuis 2014", "trustPoints": ["Assurance Décennale & RC Pro", "Devis détaillé gratuit sous 24h", "Zéro sous-traitance opaque"]}, "trustBar": [{"value": "12 ans", "label": "D'expérience à Lyon"}, {"value": "4,9 / 5", "label": "186 avis Google vérifiés"}, {"value": "< 15 min", "label": "Rappel garanti en journée"}, {"value": "10 ans", "label": "Garantie décennale AXA"}], "serviceAreas": ["Lyon 1er–9e", "Villeurbanne", "Caluire-et-Cuire", "Écully", "Tassin-la-Demi-Lune", "Bron", "Oullins", "Saint-Didier-au-Mont-d'Or"], "estimator": {"eyebrow": "CALCULATEUR INSTANTANÉ", "title": "Estimez votre budget en 30 secondes.", "subtitle": "Sélectionnez votre projet pour obtenir une fourchette réaliste basée sur nos tarifs 2026 à Lyon — sans engagement.", "services": [{"id": "cuisine", "name": "Rénovation Cuisine", "desc": "Dépose, plomberie, électricité, pose meubles & plan de travail", "baseMin": 6800, "baseMax": 9200}, {"id": "sdb", "name": "Salle de bain clé en main", "desc": "Douche à l'italienne, carrelage grand format, faïence & sanitaires", "baseMin": 5900, "baseMax": 8400}, {"id": "complet", "name": "Rénovation complète", "desc": "Appartement ou maison, cloisons, sols, peinture & remise aux normes", "baseMin": 18500, "baseMax": 26000}, {"id": "peinture", "name": "Peinture, Sols & Finitions", "desc": "Enduits soignés, peinture mate velours, parquet massif ou contrecollé", "baseMin": 2600, "baseMax": 3900}], "scopes": [{"id": "small", "label": "Compact (< 15 m²)", "mult": 1}, {"id": "medium", "label": "Standard (15 – 35 m²)", "mult": 1.35}, {"id": "large", "label": "Grand (35 – 70 m²)", "mult": 1.85}, {"id": "xl", "label": "Très grand (> 70 m²)", "mult": 2.5}], "finishes": [{"id": "essentiel", "label": "Essentiel", "sub": "Matériaux durables & propres", "mult": 1}, {"id": "confort", "label": "Confort", "sub": "Gamme architecte & marques pro", "mult": 1.22}, {"id": "prestige", "label": "Sur-mesure", "sub": "Menuiserie & matériaux nobles", "mult": 1.48}], "timelines": [{"id": "urgent", "label": "Urgent (< 3 semaines)", "mult": 1.06}, {"id": "soon", "label": "Sous 1 à 2 mois", "mult": 1}, {"id": "plan", "label": "Projet à planifier (3+ mois)", "mult": 0.98}]}, "beforeAfter": {"eyebrow": "AVANT / APRÈS", "title": "Glissez pour comparer nos transformations.", "subtitle": "Des chantiers livrés propres, dans les délais, avec suivi photo hebdomadaire pour chaque client.", "projects": [{"id": "lyon6", "title": "Appartement Haussmannien · Lyon 6e", "meta": "68 m² · Livré en 5 semaines · Finition Confort", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"}, {"id": "croixrousse", "title": "Cuisine ouverte & verrière · Croix-Rousse", "meta": "22 m² · Livré en 12 jours · Sur-mesure", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=85"}]}, "servicesList": [{"num": "01", "estimatorId": "cuisine", "title": "Cuisines sur mesure", "startingPrice": "6 800 €", "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85", "desc": "Dépose de l'existant, modification des arrivées d'eau et d'électricité, crédence, éclairage intégré et pose au millimètre.", "bullets": ["Plan technique 3D avant démarrage", "Plomberie & électricité aux normes NF", "Pose complète en 7 à 12 jours"]}, {"num": "02", "estimatorId": "sdb", "title": "Salles de bain & Douches", "startingPrice": "5 900 €", "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85", "desc": "Étanchéité garantie, douche à l'italienne, robinetterie encastrée, meuble vasque et carrelage grand format sans défaut.", "bullets": ["Étanchéité SPEC certifiée", "Ventilation VMC & chauffage sèche-serviettes", "Nettoyage complet fin de chantier"]}, {"num": "03", "estimatorId": "complet", "title": "Rénovation globale", "startingPrice": "18 500 €", "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85", "desc": "Un chef de chantier dédié coordonne maçonnerie, plâtrerie, électricité, plomberie, menuiserie et peinture jusqu'à la remise des clés.", "bullets": ["Planning contractuel jour par jour", "Interlocuteur unique joignable sur WhatsApp", "Garantie décennale sur tous les lots"]}], "reviews": [{"author": "Julien & Claire D.", "project": "Rénovation complète · Lyon 6e", "date": "Il y a 3 semaines", "text": "Premier artisan à nous remettre un devis clair en 24h et à tenir la date de livraison au jour près. Le chantier était aspiré chaque soir. Finitions irréprochables."}, {"author": "Nathalie Mercier", "project": "Salle de bain · Villeurbanne", "date": "Il y a 1 mois", "text": "Transformation totale de notre salle de bain des années 80 en douche à l'italienne moderne. Aucune mauvaise surprise sur la facture finale, équipe ponctuelle et respectueuse."}, {"author": "Stéphane Roux", "project": "Cuisine ouverte · Caluire", "date": "Il y a 2 mois", "text": "L'estimation en ligne correspondait exactement au devis après visite. Très bons conseils techniques sur l'ouverture du mur porteur et l'éclairage."}], "faq": [{"q": "Le devis et la visite technique sont-ils vraiment gratuits ?", "a": "Oui, à 100 %. Après votre estimation en ligne ou votre demande de rappel, nous passons sur place sous 48h pour prendre les mesures précises et vous remettre un devis ferme et détaillé sous 24h."}, {"q": "Quelles assurances couvrent mes travaux ?", "a": "Tous nos chantiers sont couverts par notre assurance Responsabilité Civile Professionnelle et notre Garantie Décennale (10 ans) chez AXA. Les attestations à jour sont jointes à chaque devis."}, {"q": "Travaillez-vous avec vos propres équipes ?", "a": "Oui. Nos compagnons qualifiés (plombier, électricien, carreleur, peintre) travaillent ensemble depuis plusieurs années sous la direction d'un seul conducteur de travaux."}, {"q": "Comment se déroule le paiement ?", "a": "Le paiement est échelonné selon l'avancement réel du chantier : 30 % au démarrage, 40 % à mi-parcours validé ensemble, et les 30 % restants uniquement à la réception finale sans réserve."}], "creator": {"name": "Michel Chesthedly", "role": "Développeur web indépendant", "whatsapp": "15145550199", "email": "michel.chesthedly@gmail.com", "offerNote": "Prototype non commandé · Livraison personnalisée complète en 5 à 7 jours avec votre calculateur de devis sur mesure."}};
+    window.DEMO_CONFIG = {"template": "service-local", "slug": "sample-renov-lyon", "business": {"name": "Atelier Moreau Rénovation", "trade": "Rénovation intérieure & tous corps d'état", "city": "Lyon & Métropole", "address": "24 Rue Garibaldi, 69006 Lyon, France", "phoneDisplay": "04 72 55 01 88", "phoneHref": "+33472550188", "whatsappNumber": "33472550188", "email": "contact@ateliermoreau-lyon.fr", "hours": "Lun – Sam · 8h00 – 19h00", "currency": "€", "currencyPosition": "after", "locale": "fr-FR"}, "theme": {"accent": "#C25E28", "accentDark": "#9A471A"}, "rating": {"score": "4,9", "count": 186, "source": "avis Google"}, "hero": {"badge": "Garantie décennale · Visite technique offerte sous 48h", "headline": "Vos travaux de rénovation, livrés à la date promise et au prix signé.", "subtitle": "Cuisine, salle de bain ou rénovation complète d'appartement à Lyon. Un seul interlocuteur, des finitions d'architecte et un devis transparent en 30 secondes.", "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85", "imageAlt": "Intérieur rénové par Atelier Moreau à Lyon", "floatingStatValue": "420+", "floatingStatLabel": "Chantiers livrés depuis 2014", "trustPoints": ["Assurance Décennale & RC Pro", "Devis détaillé gratuit sous 24h", "Zéro sous-traitance opaque"]}, "trustBar": [{"value": "12 ans", "label": "D'expérience à Lyon"}, {"value": "4,9 / 5", "label": "186 avis Google vérifiés"}, {"value": "< 15 min", "label": "Rappel garanti en journée"}, {"value": "10 ans", "label": "Garantie décennale AXA"}], "serviceAreas": ["Lyon 1er–9e", "Villeurbanne", "Caluire-et-Cuire", "Écully", "Tassin-la-Demi-Lune", "Bron", "Oullins", "Saint-Didier-au-Mont-d'Or"], "estimator": {"eyebrow": "CALCULATEUR INSTANTANÉ", "title": "Estimez votre budget en 30 secondes.", "subtitle": "Sélectionnez votre projet pour obtenir une fourchette réaliste basée sur nos tarifs 2026 à Lyon — sans engagement.", "services": [{"id": "cuisine", "name": "Rénovation Cuisine", "desc": "Dépose, plomberie, électricité, pose meubles & plan de travail", "baseMin": 6800, "baseMax": 9200}, {"id": "sdb", "name": "Salle de bain clé en main", "desc": "Douche à l'italienne, carrelage grand format, faïence & sanitaires", "baseMin": 5900, "baseMax": 8400}, {"id": "complet", "name": "Rénovation complète", "desc": "Appartement ou maison, cloisons, sols, peinture & remise aux normes", "baseMin": 18500, "baseMax": 26000}, {"id": "peinture", "name": "Peinture, Sols & Finitions", "desc": "Enduits soignés, peinture mate velours, parquet massif ou contrecollé", "baseMin": 2600, "baseMax": 3900}], "scopes": [{"id": "small", "label": "Compact (< 15 m²)", "mult": 1}, {"id": "medium", "label": "Standard (15 – 35 m²)", "mult": 1.35}, {"id": "large", "label": "Grand (35 – 70 m²)", "mult": 1.85}, {"id": "xl", "label": "Très grand (> 70 m²)", "mult": 2.5}], "finishes": [{"id": "essentiel", "label": "Essentiel", "sub": "Matériaux durables & propres", "mult": 1}, {"id": "confort", "label": "Confort", "sub": "Gamme architecte & marques pro", "mult": 1.22}, {"id": "prestige", "label": "Sur-mesure", "sub": "Menuiserie & matériaux nobles", "mult": 1.48}], "timelines": [{"id": "urgent", "label": "Urgent (< 3 semaines)", "mult": 1.06}, {"id": "soon", "label": "Sous 1 à 2 mois", "mult": 1}, {"id": "plan", "label": "Projet à planifier (3+ mois)", "mult": 0.98}]}, "beforeAfter": {"eyebrow": "AVANT / APRÈS", "title": "Glissez pour comparer nos transformations.", "subtitle": "Des chantiers livrés propres, dans les délais, avec suivi photo hebdomadaire pour chaque client.", "projects": [{"id": "lyon6", "title": "Appartement Haussmannien · Lyon 6e", "meta": "68 m² · Livré en 5 semaines · Finition Confort", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"}, {"id": "croixrousse", "title": "Cuisine ouverte & verrière · Croix-Rousse", "meta": "22 m² · Livré en 12 jours · Sur-mesure", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=85"}]}, "servicesList": [{"num": "01", "estimatorId": "cuisine", "title": "Cuisines sur mesure", "startingPrice": "6 800 €", "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85", "desc": "Dépose de l'existant, modification des arrivées d'eau et d'électricité, crédence, éclairage intégré et pose au millimètre.", "bullets": ["Plan technique 3D avant démarrage", "Plomberie & électricité aux normes NF", "Pose complète en 7 à 12 jours"]}, {"num": "02", "estimatorId": "sdb", "title": "Salles de bain & Douches", "startingPrice": "5 900 €", "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85", "desc": "Étanchéité garantie, douche à l'italienne, robinetterie encastrée, meuble vasque et carrelage grand format sans défaut.", "bullets": ["Étanchéité SPEC certifiée", "Ventilation VMC & chauffage sèche-serviettes", "Nettoyage complet fin de chantier"]}, {"num": "03", "estimatorId": "complet", "title": "Rénovation globale", "startingPrice": "18 500 €", "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85", "desc": "Un chef de chantier dédié coordonne maçonnerie, plâtrerie, électricité, plomberie, menuiserie et peinture jusqu'à la remise des clés.", "bullets": ["Planning contractuel jour par jour", "Interlocuteur unique joignable sur WhatsApp", "Garantie décennale sur tous les lots"]}], "reviews": [{"author": "Julien & Claire D.", "project": "Rénovation complète · Lyon 6e", "date": "Il y a 3 semaines", "text": "Premier artisan à nous remettre un devis clair en 24h et à tenir la date de livraison au jour près. Le chantier était aspiré chaque soir. Finitions irréprochables."}, {"author": "Nathalie Mercier", "project": "Salle de bain · Villeurbanne", "date": "Il y a 1 mois", "text": "Transformation totale de notre salle de bain des années 80 en douche à l'italienne moderne. Aucune mauvaise surprise sur la facture finale, équipe ponctuelle et respectueuse."}, {"author": "Stéphane Roux", "project": "Cuisine ouverte · Caluire", "date": "Il y a 2 mois", "text": "L'estimation en ligne correspondait exactement au devis après visite. Très bons conseils techniques sur l'ouverture du mur porteur et l'éclairage."}], "faq": [{"q": "Le devis et la visite technique sont-ils vraiment gratuits ?", "a": "Oui, à 100 %. Après votre estimation en ligne ou votre demande de rappel, nous passons sur place sous 48h pour prendre les mesures précises et vous remettre un devis ferme et détaillé sous 24h."}, {"q": "Quelles assurances couvrent mes travaux ?", "a": "Tous nos chantiers sont couverts par notre assurance Responsabilité Civile Professionnelle et notre Garantie Décennale (10 ans) chez AXA. Les attestations à jour sont jointes à chaque devis."}, {"q": "Travaillez-vous avec vos propres équipes ?", "a": "Oui. Nos compagnons qualifiés (plombier, électricien, carreleur, peintre) travaillent ensemble depuis plusieurs années sous la direction d'un seul conducteur de travaux."}, {"q": "Comment se déroule le paiement ?", "a": "Le paiement est échelonné selon l'avancement réel du chantier : 30 % au démarrage, 40 % à mi-parcours validé ensemble, et les 30 % restants uniquement à la réception finale sans réserve."}], "creator": {"name": "Michel Chesthedly", "role": "Développeur web indépendant", "whatsapp": "", "email": "michesthedly@gmail.com", "offerNote": "Prototype non commandé · Livraison personnalisée complète en 5 à 7 jours avec votre calculateur de devis sur mesure."}};
   </script>
   <script>
     (function () {
@@ -554,7 +579,7 @@
         });
       });
       /* Reviews */
-      document.getElementById("reviewsHeading").textContent = cfg.rating.score + " / 5 sur " + cfg.rating.count + " " + cfg.rating.source + ".";
+      document.getElementById("reviewsHeading").textContent = (cfg.rating && cfg.rating.score) ? (cfg.rating.score + " / 5 sur " + cfg.rating.count + " " + cfg.rating.source + ".") : ((cfg.rating && cfg.rating.label) || "Vos avis clients vérifiés, mis en valeur ici.");
       var starSvg = "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>";
       document.getElementById("reviewsGrid").innerHTML = cfg.reviews.map(function (r) {
         return "<article class=\"review-card reveal\"><div><span class=\"review-tag\">" + r.project + "</span><div class=\"review-stars\">" + starSvg.repeat(5) + "</div><p class=\"review-text\">« " + r.text + " »</p></div><div class=\"review-foot\"><strong style=\"color:var(--dark);\">" + r.author + "</strong><span>" + r.date + "</span></div></article>";
@@ -593,16 +618,34 @@
       /* Prototype bar & Creator Modal */
       document.getElementById("protoBarText").innerHTML = "Concept interactif préparé spécialement pour <strong>" + cfg.business.name + "</strong> · Prototype non commandé";
       document.getElementById("closeProtoBar").addEventListener("click", function () { document.getElementById("protoBar").style.display = "none"; });
+      var protoMailto = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web - " + cfg.business.name);
+      var protoCtaEl = document.getElementById("protoEmailCta");
+      if (protoCtaEl) protoCtaEl.href = protoMailto;
       var cModal = document.getElementById("creatorModal");
-      document.getElementById("openCreatorModal").addEventListener("click", function () { cModal.classList.add("open"); });
-      document.getElementById("closeCreatorModal").addEventListener("click", function () { cModal.classList.remove("open"); });
-      cModal.addEventListener("click", function (e) { if (e.target === cModal) cModal.classList.remove("open"); });
+      var closeCBtn = document.getElementById("closeCreatorModal");
+      if (closeCBtn) closeCBtn.addEventListener("click", function () { cModal.classList.remove("open"); });
+      if (cModal) cModal.addEventListener("click", function (e) { if (e.target === cModal) cModal.classList.remove("open"); });
       document.getElementById("creatorName").textContent = cfg.creator.name;
       document.getElementById("creatorRole").textContent = cfg.creator.role;
       document.getElementById("creatorOfferText").textContent = cfg.creator.offerNote;
-      var cMsg = "Bonjour " + cfg.creator.name + ", j'ai vu le prototype créé pour " + cfg.business.name + " et j'aimerais en discuter.";
-      document.getElementById("creatorWaLink").href = "https://wa.me/" + cfg.creator.whatsapp + "?text=" + encodeURIComponent(cMsg);
-      document.getElementById("creatorEmailLink").href = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web — " + cfg.business.name);
+      var waEl = document.getElementById("creatorWaLink");
+      if (waEl) waEl.style.display = "none";
+      var emailEl = document.getElementById("creatorEmailLink");
+      if (emailEl) { emailEl.href = protoMailto; emailEl.className = "btn btn-primary"; }
+      var mobBtn = document.getElementById("mobileMenuBtn");
+      var mobPanel = document.getElementById("mobileNavPanel");
+      if (mobBtn && mobPanel) {
+        mobBtn.addEventListener("click", function () {
+          var open = mobPanel.classList.toggle("open");
+          mobBtn.setAttribute("aria-expanded", String(open));
+        });
+        mobPanel.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobPanel.classList.remove("open");
+            mobBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
       }, { threshold: 0.08 });

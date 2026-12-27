@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Local — Démo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --bg-soft: #F1F4F8;
+      --surface: #FFFFFF;
+      --dark: #0F172A;
+      --dark-soft: #1E293B;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --accent: #C25E28;
+      --accent-dark: #9A471A;
+      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+      --green: #16A34A;
+      --display: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius: 14px;
+      --container: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans); background: var(--bg); color: var(--ink);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: 76px;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.1; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-block; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-family: var(--display); font-size: 0.88rem; font-weight: 600;
+      white-space: nowrap; transition: transform 0.2s var(--ease), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #FFF; box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 26%, transparent); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-dark { background: var(--dark); color: #FFF; }
+    .btn-dark:hover { background: var(--dark-soft); transform: translateY(-1px); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--dark); }
+    .site-header {
+      position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 10px 0; flex-wrap: nowrap; }
+    .brand { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand-name { font-family: var(--display); font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobile-menu-btn {
+      display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--dark); flex-shrink: 0;
+    }
+    .mobile-nav-panel {
+      display: none; flex-direction: column; gap: 2px; padding: 10px 18px 16px;
+      background: rgba(255, 255, 255, 0.98); border-top: 1px solid var(--border);
+    }
+    .mobile-nav-panel.open { display: flex; }
+    .mobile-nav-panel a { padding: 10px 4px; font-size: 0.92rem; font-weight: 500; color: var(--dark); border-bottom: 1px solid var(--border); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 0.84rem; font-weight: 500; color: var(--ink-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--dark); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .phone-link { display: inline-flex; align-items: center; gap: 7px; font-family: var(--display); font-size: 0.86rem; font-weight: 700; color: var(--dark); padding: 8px 12px; border-radius: 8px; }
+    .phone-link:hover { background: var(--bg-soft); }
+    .hero { padding: 56px 0 72px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-dark); font-size: 0.76rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero-title { font-size: clamp(2.25rem, 4.4vw, 3.6rem); font-weight: 800; color: var(--dark); margin-bottom: 18px; }
+    .hero-sub { font-size: 1.02rem; color: var(--ink-muted); max-width: 540px; margin-bottom: 28px; line-height: 1.65; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 16px 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .hero-trust-item { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 500; color: var(--ink-muted); }
+    .hero-trust-item svg { color: var(--green); flex-shrink: 0; }
+    .hero-visual { position: relative; }
+    .hero-img-wrap { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: 0 24px 54px rgba(15, 23, 42, 0.14); border: 1px solid var(--border); }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-float-card {
+      position: absolute; left: -18px; bottom: 22px; background: var(--dark); color: #FFF;
+      padding: 16px 20px; border-radius: 12px; box-shadow: 0 18px 38px rgba(15, 23, 42, 0.28);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-float-val { font-family: var(--display); font-size: 1.65rem; font-weight: 800; line-height: 1; color: #FFF; }
+    .hero-float-lbl { font-size: 0.74rem; color: rgba(255,255,255,0.74); max-width: 150px; line-height: 1.3; }
+    .trust-strip { background: var(--dark); color: #FFF; padding: 28px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .trust-cell { border-left: 1px solid rgba(255,255,255,0.14); padding-left: 18px; }
+    .trust-cell:first-child { border-left: none; padding-left: 0; }
+    .trust-val { font-family: var(--display); font-size: 1.55rem; font-weight: 800; color: #FFF; }
+    .trust-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.68); margin-top: 2px; }
+    section { padding: 84px 0; }
+    .section-head { max-width: 660px; margin-bottom: 40px; }
+    .section-title { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 800; margin-top: 10px; color: var(--dark); }
+    .section-sub { color: var(--ink-muted); margin-top: 12px; font-size: 0.98rem; }
+    /* Instant Quote Estimator */
+    .calc-shell {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 28px; align-items: start;
+    }
+    .calc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 32px; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+    }
+    .calc-progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); }
+    .calc-bar { height: 6px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-bottom: 28px; }
+    .calc-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s var(--ease); }
+    .calc-q { font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; color: var(--dark); }
+    .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .option-card {
+      text-align: left; padding: 18px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface); transition: all 0.2s var(--ease);
+    }
+    .option-card:hover { border-color: var(--dark); transform: translateY(-1px); }
+    .option-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .option-card strong { display: block; font-family: var(--display); font-size: 0.96rem; color: var(--dark); }
+    .option-card span { display: block; font-size: 0.8rem; color: var(--ink-muted); margin-top: 4px; line-height: 1.4; }
+    .calc-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .calc-sidebar {
+      background: var(--dark); color: #FFF; border-radius: 16px; padding: 28px;
+      position: sticky; top: 96px;
+    }
+    .est-price-box { padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); margin: 18px 0; }
+    .est-range { font-family: var(--display); font-size: 1.85rem; font-weight: 800; color: #FFF; font-variant-numeric: tabular-nums; }
+    .est-list { list-style: none; display: grid; gap: 10px; font-size: 0.83rem; color: rgba(255,255,255,0.78); }
+    .est-list li { display: flex; justify-content: space-between; gap: 10px; }
+    .est-list strong { color: #FFF; font-weight: 600; text-align: right; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 0.9rem; color: var(--ink); outline: none; }
+    .input:focus { border-color: var(--accent); }
+    /* Before / After Slider */
+    .ba-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ba-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .ba-tab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); background: var(--bg); transition: all 0.2s; }
+    .ba-tab.active { background: var(--dark); color: #FFF; border-color: var(--dark); }
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 540px; border-radius: 16px;
+      overflow: hidden; user-select: none; touch-action: none; border: 1px solid var(--border); cursor: ew-resize;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+    .ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-before-wrap { position: absolute; inset: 0; width: 50%; overflow: hidden; }
+    .ba-before-wrap img { width: 100%; max-width: none; }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #FFF; transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 14px rgba(0,0,0,0.4); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 50%; background: #FFF; color: var(--dark);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
+    .ba-pill {
+      position: absolute; top: 18px; padding: 6px 12px; border-radius: 999px; font-family: var(--display);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; background: rgba(15, 23, 42, 0.78); color: #FFF; backdrop-filter: blur(8px);
+    }
+    .ba-pill.left { left: 18px; }
+    .ba-pill.right { right: 18px; }
+    .ba-caption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 0.88rem; color: var(--ink-muted); }
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    .service-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .service-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .service-num { font-family: var(--display); font-size: 0.76rem; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; }
+    .service-price { font-family: var(--display); font-size: 0.78rem; font-weight: 700; background: var(--bg-soft); padding: 4px 10px; border-radius: 999px; color: var(--dark); }
+    .service-card h3 { font-size: 1.24rem; margin-bottom: 10px; }
+    .service-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 16px; }
+    .service-bullets { list-style: none; display: grid; gap: 7px; margin-bottom: 22px; font-size: 0.82rem; color: var(--ink); }
+    .service-bullets li { display: flex; align-items: center; gap: 8px; }
+    .service-bullets svg { color: var(--green); flex-shrink: 0; }
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .review-tag { font-size: 0.72rem; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 14px; }
+    .review-stars { display: flex; gap: 2px; color: #D97706; margin-bottom: 12px; }
+    .review-text { font-size: 0.92rem; color: var(--ink); line-height: 1.65; margin-bottom: 18px; }
+    .review-foot { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--ink-muted); }
+    /* FAQ */
+    .faq-list { max-width: 820px; border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; text-align: left; font-family: var(--display); font-size: 1.02rem; font-weight: 700; color: var(--dark); }
+    .faq-icon { transition: transform 0.25s var(--ease); flex-shrink: 0; color: var(--accent); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-ans { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease); }
+    .faq-ans p { padding-bottom: 20px; font-size: 0.92rem; color: var(--ink-muted); line-height: 1.68; }
+    /* Conversion Band */
+    .cta-band { background: var(--dark); color: #FFF; border-radius: 20px; padding: 48px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .area-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .area-pill { font-size: 0.76rem; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.88); }
+    footer { padding: 36px 0; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--surface); color: var(--ink); width: min(460px, 100%); border-radius: 16px; padding: 28px; box-shadow: 0 28px 64px rgba(15, 23, 42, 0.3); position: relative; }
+    /* Sticky Mobile Bar */
+    .mobile-sticky { display: none; }
+    /* Prototype Honest Bar */
+    .proto-bar {
+      position: fixed; left: 16px; right: 16px; bottom: 14px; max-width: 940px; margin: 0 auto; z-index: 60;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(12px); color: #FFF;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 9px 12px 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.8rem;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+    }
+    .proto-cta { background: var(--accent); color: #FFF; padding: 7px 14px; border-radius: 999px; font-family: var(--display); font-size: 0.76rem; font-weight: 600; }
+    .proto-close { width: 28px; height: 28px; border-radius: 50%; color: rgba(255,255,255,0.7); }
+    @media (max-width: 980px) {
+      .nav-links, .phone-link { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-grid, .calc-shell, .services-grid, .reviews-grid, .cta-band { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-float-card { left: 12px; bottom: 12px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 128px; }
+      section { padding: 60px 0; }
+      .option-grid { grid-template-columns: 1fr; }
+      .calc-card { padding: 22px 18px; }
+      .cta-band { padding: 28px 20px; }
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
+        background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); padding: 10px 14px; border-top: 1px solid var(--border);
+      }
+      .header-inner { min-height: 58px; padding: 8px 0; gap: 8px; }
+      .header-actions { gap: 6px; flex-shrink: 0; }
+      .header-actions .open-callback-btn { padding: 8px 11px !important; font-size: 0.76rem !important; white-space: nowrap; }
+      .brand-name { font-size: 0.94rem; line-height: 1.15; }
+      .brand-sub { font-size: 0.66rem; }
+      .proto-bar { bottom: 66px; border-radius: 14px; left: 10px; right: 10px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 9px 12px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand"><span class="brand-name" id="headerName"></span><span class="brand-sub" id="headerTrade"></span></a>
+      <nav class="nav-links">
+        <a href="#devis">Devis 30 sec</a>
+        <a href="#realisations">Avant / Après</a>
+        <a href="#prestations">Prestations</a>
+        <a href="#avis">Avis</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a id="headerPhone" href="" class="phone-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span id="headerPhoneText"></span></a>
+        <button class="btn btn-primary open-callback-btn" style="padding: 10px 16px; font-size: 0.82rem; white-space: nowrap;">Rappel 15 min</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Navigation mobile">
+      <a href="#devis">Devis 30 sec</a>
+      <a href="#realisations">Avant / Après</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="heroBadge"></span></div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <div class="hero-ctas">
+            <a href="#devis" class="btn btn-primary">Calculer mon devis en 30 sec <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <button class="btn btn-outline open-callback-btn">Être rappelé en 15 min</button>
+          </div>
+          <div class="hero-trust" id="heroTrust"></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap"><img id="heroImg" src="" alt="" /></div>
+          <div class="hero-float-card"><div><div class="hero-float-val" id="heroFloatVal"></div><div class="hero-float-lbl" id="heroFloatLbl"></div></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="trust-strip"><div class="container trust-grid" id="trustGrid"></div></div>
+    <section id="devis">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="estEyebrow"></span>
+          <h2 class="section-title" id="estTitle"></h2>
+          <p class="section-sub" id="estSubtitle"></p>
+        </div>
+        <div class="calc-shell reveal">
+          <div class="calc-card">
+            <div class="calc-progress-row"><span id="calcStepLabel">Étape 1 sur 3</span><span id="calcStepPct">33 %</span></div>
+            <div class="calc-bar"><div class="calc-bar-fill" id="calcBarFill" style="width: 33%;"></div></div>
+            <div id="calcStep1"><div class="calc-q">Quel type de projet souhaitez-vous réaliser ?</div><div class="option-grid" id="estServicesGrid"></div></div>
+            <div id="calcStep2" style="display:none;"><div class="calc-q">Quelle surface et quel niveau de finition ?</div><div class="option-grid" id="estScopesGrid" style="margin-bottom:20px;"></div><div style="font-size:0.82rem; font-weight:700; color:var(--ink-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.06em;">Gamme de finitions</div><div class="option-grid" id="estFinishesGrid" style="grid-template-columns: repeat(3, minmax(0,1fr));"></div></div>
+            <div id="calcStep3" style="display:none;"><div class="calc-q">Quand souhaitez-vous démarrer les travaux ?</div><div class="option-grid" id="estTimelinesGrid" style="grid-template-columns: 1fr; margin-bottom:20px;"></div><div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"><input class="input" id="estName" placeholder="Votre nom complet" /><input class="input" id="estPhone" placeholder="Téléphone (pour recevoir le devis)" /></div></div>
+            <div id="calcStep4" style="display:none; text-align:center; padding: 14px 0;">
+              <div style="width:50px; height:50px; border-radius:50%; background:rgba(22,163,74,0.12); color:var(--green); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <h3 style="font-size:1.55rem; margin-bottom:6px;">Estimation enregistrée !</h3>
+              <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:18px;">Un conseiller vous rappelle sous 15 min en journée pour planifier votre visite technique gratuite.</p>
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"><a id="estWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Envoyer l'estimation sur WhatsApp</a><button class="btn btn-outline" id="estResetBtn">Nouvelle estimation</button></div>
+            </div>
+            <div class="calc-nav" id="calcNav">
+              <button class="btn btn-outline" id="calcPrevBtn" style="visibility:hidden;">Précédent</button>
+              <button class="btn btn-primary" id="calcNextBtn">Étape suivante</button>
+            </div>
+          </div>
+          <aside class="calc-sidebar">
+            <span class="eyebrow" style="color:#F59E6C;">ESTIMATION EN DIRECT</span>
+            <h3 style="font-size:1.2rem; margin-top:6px;">Budget indicatif</h3>
+            <div class="est-price-box">
+              <div class="est-range" id="estLiveRange">—</div>
+              <span style="font-size:0.75rem; color:rgba(255,255,255,0.62);">Fourchette TTC fourniture &amp; pose comprises</span>
+            </div>
+            <ul class="est-list">
+              <li><span>Projet</span><strong id="sumService">—</strong></li>
+              <li><span>Surface</span><strong id="sumScope">—</strong></li>
+              <li><span>Finition</span><strong id="sumFinish">—</strong></li>
+              <li><span>Délai</span><strong id="sumTimeline">—</strong></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="realisations" class="ba-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="baEyebrow"></span>
+          <h2 class="section-title" id="baTitle"></h2>
+          <p class="section-sub" id="baSubtitle"></p>
+        </div>
+        <div class="ba-tabs reveal" id="baTabs"></div>
+        <div class="ba-stage reveal" id="baStage">
+          <img id="baAfterImg" src="" alt="Après travaux" />
+          <div class="ba-before-wrap" id="baBeforeWrap"><img id="baBeforeImg" src="" alt="Avant travaux" /></div>
+          <div class="ba-divider" id="baDivider"><div class="ba-handle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></div></div>
+          <span class="ba-pill left">AVANT</span>
+          <span class="ba-pill right">APRÈS</span>
+        </div>
+        <div class="ba-caption"><strong id="baProjectTitle" style="color:var(--dark);"></strong><span id="baProjectMeta"></span></div>
+      </div>
+    </section>
+    <section id="prestations">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">NOS PRESTATIONS</span><h2 class="section-title">Des tarifs clairs, sans surprise.</h2></div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+    <section id="avis" style="background: var(--bg-soft);">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">AVIS CLIENTS VÉRIFIÉS</span><h2 class="section-title" id="reviewsHeading"></h2></div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">QUESTIONS FRÉQUENTES</span><h2 class="section-title">Tout savoir avant de démarrer.</h2></div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <span class="eyebrow" style="color:#F59E6C;">ZONE D'INTERVENTION</span>
+            <h2 style="font-size: clamp(1.7rem, 3vw, 2.4rem); margin-top: 8px;">Un projet dans la région ? Parlons-en aujourd'hui.</h2>
+            <div class="area-pills" id="areaPills"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <button class="btn btn-primary open-callback-btn" style="width:100%;">Être rappelé en moins de 15 min</button>
+            <a id="bandCallBtn" href="" class="btn btn-outline" style="width:100%; background:transparent; color:#FFF; border-color:rgba(255,255,255,0.28);"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><strong id="footerBrand" style="color:var(--dark);"></strong><span id="footerMeta"></span></div></footer>
+  <div class="mobile-sticky">
+    <a id="mobileCallBtn" href="" class="btn btn-dark" style="padding:11px 12px; font-size:0.84rem;">Appeler</a>
+    <a href="#devis" class="btn btn-primary" style="padding:11px 12px; font-size:0.84rem;">Devis 30 sec</a>
+  </div>
+  <!-- Callback Modal -->
+  <div class="modal-backdrop" id="callbackModal">
+    <div class="modal-card">
+      <button id="closeCallbackModal" style="position:absolute; top:16px; right:18px; font-size:1.3rem; color:var(--ink-muted);">×</button>
+      <span class="eyebrow">RAPPEL EXPRESS</span>
+      <h3 style="font-size:1.55rem; margin: 6px 0 8px;">Être rappelé en moins de 15 min</h3>
+      <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:18px;">Choisissez votre créneau et laissez votre numéro : un technicien vous rappelle directement.</p>
+      <div id="cbFormWrap">
+        <div style="display:grid; gap:10px; margin-bottom:14px;">
+          <select class="input" id="cbSlot"><option>Rappel immédiat (moins de 15 min)</option><option>Aujourd'hui · 14h – 16h</option><option>Aujourd'hui · 16h – 18h</option><option>Demain matin · 9h – 12h</option></select>
+          <input class="input" id="cbName" placeholder="Votre nom" />
+          <input class="input" id="cbPhone" type="tel" placeholder="Votre numéro de téléphone" />
+        </div>
+        <button class="btn btn-primary" id="submitCallbackBtn" style="width:100%;">Demander mon rappel gratuit</button>
+      </div>
+      <div id="cbDoneWrap" style="display:none; text-align:center; padding:12px 0;">
+        <strong style="display:block; font-size:1.1rem; color:var(--green); margin-bottom:6px;">Demande de rappel confirmée ✓</strong>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;" id="cbDoneText"></p>
+        <a id="cbWaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Ouvrir sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <!-- Honest Prototype Floating Bar -->
+  <div class="proto-bar" id="protoBar">
+    <span id="protoBarText" style="color:rgba(255,255,255,0.82);"></span>
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;"><a class="proto-cta" id="protoEmailCta" href="#">Ce site vous plaît ? Parlons-en</a><button class="proto-close" id="closeProtoBar">×</button></div>
+  </div>
+  <div class="modal-backdrop" id="creatorModal">
+    <div class="modal-card">
+      <button id="closeCreatorModal" style="position:absolute; top:16px; right:18px; font-size:1.3rem; color:var(--ink-muted);">×</button>
+      <span class="eyebrow">PROTOTYPE SUR MESURE</span>
+      <h3 style="font-size:1.6rem; margin: 8px 0 10px;">Ce site peut être en ligne cette semaine.</h3>
+      <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.6;" id="creatorOfferText"></p>
+      <div style="margin:18px 0; padding:14px; background:var(--bg-soft); border-radius:10px;"><strong id="creatorName" style="display:block;"></strong><span id="creatorRole" style="font-size:0.8rem; color:var(--ink-muted);"></span></div>
+      <div style="display:flex; flex-direction:column; gap:10px;"><a id="creatorWaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Discuter sur WhatsApp</a><a id="creatorEmailLink" href="#" class="btn btn-outline" style="width:100%;">Envoyer un e-mail</a></div>
+    </div>
+  </div>
+  <script id="demo-config">
+    window.DEMO_CONFIG = {"template": "service-local", "slug": "caron-couverture-76", "business": {"name": "SARL Caron Couverture Zinguerie", "trade": "Couverture & zinguerie · Seine-Maritime", "city": "Seine-Maritime (76)", "address": "Seine-Maritime (76), France", "phoneDisplay": "+33 6 98 07 96 12", "phoneHref": "+33698079612", "whatsappNumber": "33698079612", "email": "caroncouverture76@gmail.com", "hours": "Lun – Sam · Horaires à confirmer", "currency": "€", "currencyPosition": "after", "locale": "fr-FR"}, "theme": {"accent": "#8F4329", "accentDark": "#6A301C"}, "rating": {"score": "", "count": 0, "source": "", "label": "Vos vrais avis clients vérifiés, mis en avant ici."}, "hero": {"badge": "Devis gratuit · Intervention à Seine-Maritime (76) et environs", "headline": "Votre toiture protégée durablement, par des couvreurs de métier.", "subtitle": "Réfection complète, réparation de fuite, zinguerie et charpente à Seine-Maritime (76). Estimez votre projet en 30 secondes et demandez une inspection.", "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85", "imageAlt": "SARL Caron Couverture Zinguerie — Couverture & zinguerie · Seine-Maritime à Seine-Maritime (76)", "floatingStatValue": "30 sec", "floatingStatLabel": "Estimation rapide en ligne", "trustPoints": ["Devis gratuit et détaillé", "Intervention locale à Seine-Maritime (76)", "Contact direct sans intermédiaire"]}, "trustBar": [{"value": "30 sec", "label": "Calculateur de budget"}, {"value": "100 %", "label": "Adapté au mobile"}, {"value": "Gratuit", "label": "Devis & prise de contact"}, {"value": "Seine-Maritime (76)", "label": "Intervention locale"}], "serviceAreas": ["Seine-Maritime (76)", "Communes voisines", "Secteur résidentiel", "Secteur commercial"], "estimator": {"eyebrow": "EXEMPLE DE CALCULATEUR INSTANTANÉ", "title": "Estimez votre projet en 30 secondes.", "subtitle": "Fourchettes d'illustration uniquement — nous les ajusterons exactement selon vos vrais tarifs et prestations.", "services": [{"id": "refection", "name": "Réfection complète de toiture", "desc": "Dépose, membrane d'étanchéité, pose de couverture neuve et finitions.", "baseMin": 6500, "baseMax": 12500}, {"id": "reparation", "name": "Réparation & recherche d'infiltration", "desc": "Intervention ciblée sur bardeaux, tuiles, solins ou faîtage.", "baseMin": 350, "baseMax": 1100}, {"id": "zinguerie", "name": "Zinguerie, gouttières & solins", "desc": "Pose ou remplacement des éléments d'évacuation des eaux pluviales.", "baseMin": 850, "baseMax": 2400}, {"id": "isolation", "name": "Isolation & ventilation de toiture", "desc": "Amélioration thermique et protection contre la condensation.", "baseMin": 2200, "baseMax": 4800}], "scopes": [{"id": "small", "label": "Petit projet / intervention ciblée", "mult": 1}, {"id": "medium", "label": "Projet standard", "mult": 1.45}, {"id": "large", "label": "Projet complet", "mult": 2.1}, {"id": "custom", "label": "Grand chantier / sur mesure", "mult": 2.8}], "finishes": [{"id": "essentiel", "label": "Essentiel", "sub": "Fiable & économique", "mult": 1}, {"id": "confort", "label": "Standard Pro", "sub": "Meilleur équilibre durabilité/prix", "mult": 1.2}, {"id": "premium", "label": "Haut de gamme", "sub": "Matériaux supérieurs", "mult": 1.45}], "timelines": [{"id": "urgent", "label": "Urgent / Prioritaire", "mult": 1.08}, {"id": "soon", "label": "Dans le mois", "mult": 1}, {"id": "flexible", "label": "Flexible (1 à 3 mois)", "mult": 0.96}]}, "beforeAfter": {"eyebrow": "EXEMPLE AVANT / APRÈS", "title": "Glissez pour comparer vos réalisations.", "subtitle": "Photos d'illustration — nous y placerons vos vrais chantiers avant/après pour convaincre vos clients.", "projects": [{"id": "proj1", "title": "Exemple de réalisation · Seine-Maritime (76)", "meta": "Emplacement prévu pour vos vraies photos de chantier", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"}, {"id": "proj2", "title": "Autre réalisation · Couverture & zinguerie · Seine-Maritime", "meta": "Glissez le curseur pour comparer l'avant et l'après", "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85", "afterImg": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85"}]}, "servicesList": [{"num": "01", "estimatorId": "refection", "title": "Réfection complète de toiture", "startingPrice": "6 500 €", "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85", "desc": "Couverture neuve durable et étanche, adaptée au climat local — fourchettes indicatives ajustables selon vos vrais tarifs.", "bullets": ["Inspection visuelle détaillée offerte", "Chantier sécurisé et nettoyé chaque soir", "Garantie sur les travaux et matériaux"]}, {"num": "02", "estimatorId": "reparation", "title": "Réparations & urgences infiltrations", "startingPrice": "350 €", "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85", "desc": "Mise hors d'eau rapide et réparation durable après intempéries ou usure.", "bullets": ["Détection précise de la source", "Photos avant / après intervention", "Devis détaillé sans surprise"]}, {"num": "03", "estimatorId": "zinguerie", "title": "Charpente, zinguerie & gouttières", "startingPrice": "850 €", "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85", "desc": "Finitions métalliques, solins, chéneaux et entretien de charpente.", "bullets": ["Étanchéité soignée des points singuliers", "Matériaux résistants aux intempéries", "Travail réalisé dans les règles de l'art"]}], "reviews": [{"author": "Exemple d'avis #1", "project": "Couverture & zinguerie · Seine-Maritime · Seine-Maritime (76)", "date": "Espace réservé à vos vrais avis", "text": "Vos vrais témoignages clients Google ou Facebook s'afficheront ici pour renforcer immédiatement la confiance de vos prospects."}, {"author": "Exemple d'avis #2", "project": "Chantier vérifié", "date": "Espace réservé à vos vrais avis", "text": "Les particuliers comparent toujours les avis avant d'appeler : cette section met en valeur votre sérieux et la qualité de votre travail."}, {"author": "Exemple d'avis #3", "project": "Client local", "date": "Espace réservé à vos vrais avis", "text": "Nous intégrerons vos vrais retours clients ainsi qu'un lien direct vers votre page Google ou Facebook."}], "faq": [{"q": "Le devis est-il gratuit et sans engagement ?", "a": "Oui. Le calculateur donne une première estimation indicative, puis SARL Caron Couverture Zinguerie vous confirme un devis précis et gratuit."}, {"q": "Dans quel secteur intervenez-vous ?", "a": "Nous intervenons principalement à Seine-Maritime (76) et dans les environs. Cette liste de villes sera personnalisée avec votre zone exacte."}, {"q": "Puis-je modifier les prestations, photos et tarifs de ce site ?", "a": "Absolument : ce prototype est entièrement personnalisable avec vos vraies photos, certifications, garanties et fourchettes de prix."}, {"q": "Comment recevoir rapidement un rappel ?", "a": "Vos clients peuvent utiliser le bouton « Rappel 15 min » ou vous appeler directement en un clic depuis leur téléphone."}], "creator": {"name": "Michel Chesthedly", "role": "Développeur web indépendant", "whatsapp": "", "email": "michesthedly@gmail.com", "offerNote": "Prototype non commandé et sans engagement préparé pour SARL Caron Couverture Zinguerie. Envoyez-moi un simple e-mail si vous souhaitez le personnaliser avec vos vraies photos, prestations et tarifs."}};
+  </script>
+  <script>
+    (function () {
+      var cfg = window.DEMO_CONFIG; if (!cfg) return;
+      if (cfg.theme && cfg.theme.accent) document.documentElement.style.setProperty("--accent", cfg.theme.accent);
+      if (cfg.theme && cfg.theme.accentDark) document.documentElement.style.setProperty("--accent-dark", cfg.theme.accentDark);
+      document.title = cfg.business.name + " — " + cfg.business.trade;
+      function fmt(val) {
+        var s = Math.round(val / 100) * 100;
+        var str = s.toLocaleString(cfg.business.locale || "fr-FR");
+        return cfg.business.currencyPosition === "before" ? cfg.business.currency + str : str + " " + cfg.business.currency;
+      }
+      document.getElementById("headerName").textContent = cfg.business.name;
+      document.getElementById("headerTrade").textContent = cfg.business.city;
+      document.getElementById("headerPhone").href = "tel:" + cfg.business.phoneHref;
+      document.getElementById("headerPhoneText").textContent = cfg.business.phoneDisplay;
+      document.getElementById("mobileCallBtn").href = "tel:" + cfg.business.phoneHref;
+      document.getElementById("bandCallBtn").href = "tel:" + cfg.business.phoneHref;
+      document.getElementById("bandCallBtn").textContent = "Appeler · " + cfg.business.phoneDisplay;
+      document.getElementById("heroBadge").textContent = cfg.hero.badge;
+      document.getElementById("heroTitle").textContent = cfg.hero.headline;
+      document.getElementById("heroSub").textContent = cfg.hero.subtitle;
+      document.getElementById("heroImg").src = cfg.hero.image;
+      document.getElementById("heroImg").alt = cfg.hero.imageAlt || cfg.business.name;
+      document.getElementById("heroFloatVal").textContent = cfg.hero.floatingStatValue;
+      document.getElementById("heroFloatLbl").textContent = cfg.hero.floatingStatLabel;
+      var checkSvg = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><polyline points=\"20 6 9 17 4 12\"/></svg>";
+      document.getElementById("heroTrust").innerHTML = cfg.hero.trustPoints.map(function (t) { return "<div class=\"hero-trust-item\">" + checkSvg + "<span>" + t + "</span></div>"; }).join("");
+      document.getElementById("trustGrid").innerHTML = cfg.trustBar.map(function (m) { return "<div class=\"trust-cell\"><div class=\"trust-val\">" + m.value + "</div><div class=\"trust-lbl\">" + m.label + "</div></div>"; }).join("");
+      /* Quote Estimator */
+      document.getElementById("estEyebrow").textContent = cfg.estimator.eyebrow;
+      document.getElementById("estTitle").textContent = cfg.estimator.title;
+      document.getElementById("estSubtitle").textContent = cfg.estimator.subtitle;
+      var est = { step: 1, service: cfg.estimator.services[0], scope: cfg.estimator.scopes[1], finish: cfg.estimator.finishes[1], timeline: cfg.estimator.timelines[1] };
+      function updateEstimate() {
+        var mult = est.scope.mult * est.finish.mult * est.timeline.mult;
+        var minP = est.service.baseMin * mult;
+        var maxP = est.service.baseMax * mult;
+        document.getElementById("estLiveRange").textContent = fmt(minP) + " – " + fmt(maxP);
+        document.getElementById("sumService").textContent = est.service.name;
+        document.getElementById("sumScope").textContent = est.scope.label;
+        document.getElementById("sumFinish").textContent = est.finish.label;
+        document.getElementById("sumTimeline").textContent = est.timeline.label;
+      }
+      function renderEstimatorOptions() {
+        var sg = document.getElementById("estServicesGrid");
+        sg.innerHTML = cfg.estimator.services.map(function (s) {
+          return "<button type=\"button\" class=\"option-card" + (s.id === est.service.id ? " active" : "") + "\" data-id=\"" + s.id + "\"><strong>" + s.name + "</strong><span>" + s.desc + "</span></button>";
+        }).join("");
+        sg.querySelectorAll(".option-card").forEach(function (b) {
+          b.addEventListener("click", function () { est.service = cfg.estimator.services.find(function (x) { return x.id === b.dataset.id; }); renderEstimatorOptions(); updateEstimate(); });
+        });
+        var scg = document.getElementById("estScopesGrid");
+        scg.innerHTML = cfg.estimator.scopes.map(function (s) {
+          return "<button type=\"button\" class=\"option-card" + (s.id === est.scope.id ? " active" : "") + "\" data-id=\"" + s.id + "\"><strong>" + s.label + "</strong></button>";
+        }).join("");
+        scg.querySelectorAll(".option-card").forEach(function (b) {
+          b.addEventListener("click", function () { est.scope = cfg.estimator.scopes.find(function (x) { return x.id === b.dataset.id; }); renderEstimatorOptions(); updateEstimate(); });
+        });
+        var fg = document.getElementById("estFinishesGrid");
+        fg.innerHTML = cfg.estimator.finishes.map(function (f) {
+          return "<button type=\"button\" class=\"option-card" + (f.id === est.finish.id ? " active" : "") + "\" data-id=\"" + f.id + "\"><strong>" + f.label + "</strong><span>" + f.sub + "</span></button>";
+        }).join("");
+        fg.querySelectorAll(".option-card").forEach(function (b) {
+          b.addEventListener("click", function () { est.finish = cfg.estimator.finishes.find(function (x) { return x.id === b.dataset.id; }); renderEstimatorOptions(); updateEstimate(); });
+        });
+        var tg = document.getElementById("estTimelinesGrid");
+        tg.innerHTML = cfg.estimator.timelines.map(function (t) {
+          return "<button type=\"button\" class=\"option-card" + (t.id === est.timeline.id ? " active" : "") + "\" data-id=\"" + t.id + "\"><strong>" + t.label + "</strong></button>";
+        }).join("");
+        tg.querySelectorAll(".option-card").forEach(function (b) {
+          b.addEventListener("click", function () { est.timeline = cfg.estimator.timelines.find(function (x) { return x.id === b.dataset.id; }); renderEstimatorOptions(); updateEstimate(); });
+        });
+      }
+      function setEstStep(step) {
+        est.step = step;
+        [1, 2, 3, 4].forEach(function (n) { document.getElementById("calcStep" + n).style.display = n === step ? "block" : "none"; });
+        var pct = step >= 4 ? 100 : Math.round((step / 3) * 100);
+        document.getElementById("calcBarFill").style.width = pct + "%";
+        document.getElementById("calcStepLabel").textContent = step >= 4 ? "Estimation prête" : "Étape " + step + " sur 3";
+        document.getElementById("calcStepPct").textContent = pct + " %";
+        document.getElementById("calcNav").style.display = step >= 4 ? "none" : "flex";
+        document.getElementById("calcPrevBtn").style.visibility = step > 1 ? "visible" : "hidden";
+        document.getElementById("calcNextBtn").textContent = step === 3 ? "Recevoir mon devis détaillé" : "Étape suivante";
+      }
+      document.getElementById("calcPrevBtn").addEventListener("click", function () { if (est.step > 1) setEstStep(est.step - 1); });
+      document.getElementById("calcNextBtn").addEventListener("click", function () {
+        if (est.step < 3) { setEstStep(est.step + 1); return; }
+        var name = document.getElementById("estName").value.trim() || "Client";
+        var phone = document.getElementById("estPhone").value.trim() || "Non renseigné";
+        var range = document.getElementById("estLiveRange").textContent;
+        var msg = "Bonjour " + cfg.business.name + ", voici mon estimation en ligne :\nProjet : " + est.service.name + "\nSurface : " + est.scope.label + "\nFinition : " + est.finish.label + "\nDélai : " + est.timeline.label + "\nBudget indicatif : " + range + "\nNom : " + name + " (" + phone + ")";
+        document.getElementById("estWaBtn").href = "https://wa.me/" + cfg.business.whatsappNumber + "?text=" + encodeURIComponent(msg);
+        setEstStep(4);
+      });
+      document.getElementById("estResetBtn").addEventListener("click", function () { setEstStep(1); });
+      renderEstimatorOptions(); updateEstimate();
+      /* Before / After Interactive Slider */
+      document.getElementById("baEyebrow").textContent = cfg.beforeAfter.eyebrow;
+      document.getElementById("baTitle").textContent = cfg.beforeAfter.title;
+      document.getElementById("baSubtitle").textContent = cfg.beforeAfter.subtitle;
+      var baTabs = document.getElementById("baTabs");
+      function loadBA(proj) {
+        document.getElementById("baBeforeImg").src = proj.beforeImg;
+        document.getElementById("baAfterImg").src = proj.afterImg;
+        document.getElementById("baProjectTitle").textContent = proj.title;
+        document.getElementById("baProjectMeta").textContent = proj.meta;
+      }
+      cfg.beforeAfter.projects.forEach(function (p, idx) {
+        var b = document.createElement("button"); b.className = "ba-tab" + (idx === 0 ? " active" : ""); b.textContent = p.title;
+        b.addEventListener("click", function () { baTabs.querySelectorAll(".ba-tab").forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); loadBA(p); });
+        baTabs.appendChild(b);
+      });
+      loadBA(cfg.beforeAfter.projects[0]);
+      var stage = document.getElementById("baStage");
+      var beforeWrap = document.getElementById("baBeforeWrap");
+      var beforeImg = document.getElementById("baBeforeImg");
+      var divider = document.getElementById("baDivider");
+      var dragging = false;
+      function syncBeforeImgWidth() { beforeImg.style.width = stage.clientWidth + "px"; }
+      function setSlider(pct) {
+        var clamped = Math.max(5, Math.min(95, pct));
+        beforeWrap.style.width = clamped + "%";
+        divider.style.left = clamped + "%";
+      }
+      function moveFromClientX(clientX) {
+        var r = stage.getBoundingClientRect();
+        setSlider(((clientX - r.left) / r.width) * 100);
+      }
+      stage.addEventListener("pointerdown", function (e) { dragging = true; stage.setPointerCapture(e.pointerId); moveFromClientX(e.clientX); });
+      stage.addEventListener("pointermove", function (e) { if (dragging) moveFromClientX(e.clientX); });
+      stage.addEventListener("pointerup", function () { dragging = false; });
+      window.addEventListener("resize", syncBeforeImgWidth);
+      requestAnimationFrame(function () { syncBeforeImgWidth(); setSlider(52); });
+      /* Services Grid */
+      document.getElementById("servicesGrid").innerHTML = cfg.servicesList.map(function (s) {
+        var bullets = s.bullets.map(function (b) { return "<li>" + checkSvg + "<span>" + b + "</span></li>"; }).join("");
+        return "<article class=\"service-card reveal\"><img class=\"service-img\" src=\"" + s.image + "\" alt=\"" + s.title + "\" loading=\"eager\" /><div class=\"service-body\"><div class=\"service-top\"><span class=\"service-num\">" + s.num + "</span><span class=\"service-price\">À partir de " + s.startingPrice + "</span></div><h3>" + s.title + "</h3><p>" + s.desc + "</p><ul class=\"service-bullets\">" + bullets + "</ul><a href=\"#devis\" class=\"btn btn-outline jump-est\" data-est=\"" + s.estimatorId + "\" style=\"margin-top:auto; width:100%;\">Estimer ce projet →</a></div></article>";
+      }).join("");
+      document.querySelectorAll(".jump-est").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var found = cfg.estimator.services.find(function (x) { return x.id === a.dataset.est; });
+          if (found) { est.service = found; renderEstimatorOptions(); updateEstimate(); setEstStep(1); }
+        });
+      });
+      /* Reviews */
+      document.getElementById("reviewsHeading").textContent = (cfg.rating && cfg.rating.score) ? (cfg.rating.score + " / 5 sur " + cfg.rating.count + " " + cfg.rating.source + ".") : ((cfg.rating && cfg.rating.label) || "Vos avis clients vérifiés, mis en valeur ici.");
+      var starSvg = "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>";
+      document.getElementById("reviewsGrid").innerHTML = cfg.reviews.map(function (r) {
+        return "<article class=\"review-card reveal\"><div><span class=\"review-tag\">" + r.project + "</span><div class=\"review-stars\">" + starSvg.repeat(5) + "</div><p class=\"review-text\">« " + r.text + " »</p></div><div class=\"review-foot\"><strong style=\"color:var(--dark);\">" + r.author + "</strong><span>" + r.date + "</span></div></article>";
+      }).join("");
+      /* FAQ */
+      document.getElementById("faqList").innerHTML = cfg.faq.map(function (f, idx) {
+        return "<div class=\"faq-item" + (idx === 0 ? " open" : "") + "\"><button class=\"faq-btn\"><span>" + f.q + "</span><svg class=\"faq-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 5v14\"/><path d=\"M5 12h14\"/></svg></button><div class=\"faq-ans\" style=\"" + (idx === 0 ? "max-height:220px;" : "") + "\"><p>" + f.a + "</p></div></div>";
+      }).join("");
+      document.querySelectorAll(".faq-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.parentElement; var ans = item.querySelector(".faq-ans");
+          var isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(function (x) { x.classList.remove("open"); x.querySelector(".faq-ans").style.maxHeight = "0"; });
+          if (!isOpen) { item.classList.add("open"); ans.style.maxHeight = ans.scrollHeight + "px"; }
+        });
+      });
+      /* Service Areas & Footer */
+      document.getElementById("areaPills").innerHTML = cfg.serviceAreas.map(function (a) { return "<span class=\"area-pill\">" + a + "</span>"; }).join("");
+      document.getElementById("footerBrand").textContent = cfg.business.name + " · " + cfg.business.city;
+      document.getElementById("footerMeta").textContent = cfg.business.address + " · " + cfg.business.hours;
+      /* Callback Modal */
+      var cbModal = document.getElementById("callbackModal");
+      document.querySelectorAll(".open-callback-btn").forEach(function (b) { b.addEventListener("click", function () { cbModal.classList.add("open"); }); });
+      document.getElementById("closeCallbackModal").addEventListener("click", function () { cbModal.classList.remove("open"); });
+      cbModal.addEventListener("click", function (e) { if (e.target === cbModal) cbModal.classList.remove("open"); });
+      document.getElementById("submitCallbackBtn").addEventListener("click", function () {
+        var slot = document.getElementById("cbSlot").value;
+        var name = document.getElementById("cbName").value.trim() || "Client";
+        var phone = document.getElementById("cbPhone").value.trim() || "Non renseigné";
+        document.getElementById("cbFormWrap").style.display = "none";
+        document.getElementById("cbDoneWrap").style.display = "block";
+        document.getElementById("cbDoneText").textContent = "Créneau choisi : " + slot + " · Téléphone : " + phone;
+        var msg = "Bonjour " + cfg.business.name + ", merci de me rappeler (" + slot + "). Nom : " + name + ", Tél : " + phone;
+        document.getElementById("cbWaLink").href = "https://wa.me/" + cfg.business.whatsappNumber + "?text=" + encodeURIComponent(msg);
+      });
+      /* Prototype bar & Creator Modal */
+      document.getElementById("protoBarText").innerHTML = "Concept interactif préparé spécialement pour <strong>" + cfg.business.name + "</strong> · Prototype non commandé";
+      document.getElementById("closeProtoBar").addEventListener("click", function () { document.getElementById("protoBar").style.display = "none"; });
+      var protoMailto = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web - " + cfg.business.name);
+      var protoCtaEl = document.getElementById("protoEmailCta");
+      if (protoCtaEl) protoCtaEl.href = protoMailto;
+      var cModal = document.getElementById("creatorModal");
+      var closeCBtn = document.getElementById("closeCreatorModal");
+      if (closeCBtn) closeCBtn.addEventListener("click", function () { cModal.classList.remove("open"); });
+      if (cModal) cModal.addEventListener("click", function (e) { if (e.target === cModal) cModal.classList.remove("open"); });
+      document.getElementById("creatorName").textContent = cfg.creator.name;
+      document.getElementById("creatorRole").textContent = cfg.creator.role;
+      document.getElementById("creatorOfferText").textContent = cfg.creator.offerNote;
+      var waEl = document.getElementById("creatorWaLink");
+      if (waEl) waEl.style.display = "none";
+      var emailEl = document.getElementById("creatorEmailLink");
+      if (emailEl) { emailEl.href = protoMailto; emailEl.className = "btn btn-primary"; }
+      var mobBtn = document.getElementById("mobileMenuBtn");
+      var mobPanel = document.getElementById("mobileNavPanel");
+      if (mobBtn && mobPanel) {
+        mobBtn.addEventListener("click", function () {
+          var open = mobPanel.classList.toggle("open");
+          mobBtn.setAttribute("aria-expanded", String(open));
+        });
+        mobPanel.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobPanel.classList.remove("open");
+            mobBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

@@ -68,18 +68,31 @@
     .btn-outline { border: 1px solid var(--border); color: var(--ink); background: transparent; }
     .btn-outline:hover { border-color: var(--ink); background: rgba(28, 25, 23, 0.04); }
     .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 18px 0;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 16px 0;
+      background: linear-gradient(180deg, rgba(20, 18, 16, 0.56) 0%, rgba(20, 18, 16, 0) 100%);
       transition: background-color 0.35s var(--ease), padding 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
       color: var(--ink-light); border-bottom: 1px solid transparent;
     }
-    .site-header.scrolled {
-      background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      padding: 12px 0; color: var(--ink); border-bottom-color: var(--border);
+    .site-header.scrolled, .site-header.menu-open {
+      background: rgba(250, 247, 242, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      padding: 11px 0; color: var(--ink); border-bottom-color: var(--border);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; flex-direction: column; }
-    .brand-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.05; }
-    .brand-sub { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; margin-top: 2px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: nowrap; }
+    .brand { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.74; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobile-menu-btn {
+      display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid rgba(247, 243, 236, 0.3); flex-shrink: 0; transition: all 0.2s var(--ease);
+    }
+    .site-header.scrolled .mobile-menu-btn, .site-header.menu-open .mobile-menu-btn { border-color: var(--border); background: var(--surface); color: var(--ink); }
+    .mobile-nav-panel {
+      display: none; flex-direction: column; gap: 4px; padding: 14px 18px 18px;
+      background: rgba(250, 247, 242, 0.98); border-top: 1px solid var(--border); color: var(--ink);
+    }
+    .mobile-nav-panel.open { display: flex; }
+    .mobile-nav-panel a.m-link { padding: 11px 6px; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid var(--border); color: var(--ink); }
+    .mobile-nav-panel a.m-cta { margin-top: 10px; width: 100%; }
     .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.86; transition: opacity 0.2s, color 0.2s; }
     .nav-links a:hover { opacity: 1; color: var(--accent); }
@@ -256,20 +269,29 @@
     .modal-card { background: var(--bg); color: var(--ink); width: min(460px, 100%); border-radius: 18px; padding: 30px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); position: relative; }
     @media (max-width: 960px) {
       .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
       .story-grid, .res-grid, .info-card { grid-template-columns: 1fr; }
       .menu-grid, .reviews-grid { grid-template-columns: 1fr; }
       .hero-meta { grid-template-columns: 1fr; gap: 14px; }
     }
     @media (max-width: 600px) {
-      section { padding: 68px 0; }
+      section { padding: 64px 0; }
+      .site-header { padding: 11px 0; }
+      .site-header.scrolled, .site-header.menu-open { padding: 9px 0; }
+      .header-inner { gap: 8px; }
+      .header-actions { gap: 6px; flex-shrink: 0; }
       .hero { min-height: 86vh; }
       .header-cta { display: none; }
-      .res-card { padding: 22px 18px; }
+      .res-card { padding: 20px 15px; }
+      .res-steps { gap: 6px; font-size: 0.72rem; }
+      .slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
       .input-row { grid-template-columns: 1fr; }
-      .info-left { padding: 26px 20px; }
-      .cart-trigger { white-space: nowrap; padding: 7px 11px; font-size: 0.74rem; gap: 6px; }
-      .brand-name { font-size: 1.22rem; }
-      .container { padding: 0 18px; }
+      .info-left { padding: 24px 18px; }
+      .cart-trigger { white-space: nowrap; padding: 7px 10px; font-size: 0.74rem; gap: 5px; flex-shrink: 0; }
+      .cart-label { display: none; }
+      .brand-name { font-size: 1.12rem; }
+      .brand-sub { font-size: 0.6rem; }
+      .container { padding: 0 16px; }
       .hero-ctas .btn { width: 100%; }
       .menu-item { grid-template-columns: 68px 1fr; gap: 12px; padding: 14px; }
       .menu-thumb { width: 68px; height: 68px; }
@@ -296,12 +318,22 @@
       <div class="header-actions">
         <button class="cart-trigger" id="openCartBtn" aria-label="Panier à emporter">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span>À emporter</span>
+          <span class="cart-label">À emporter</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
         <a href="#reserver" class="btn btn-primary header-cta">Réserver</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Navigation mobile">
+      <a href="#esprit" class="m-link">L'Esprit</a>
+      <a href="#carte" class="m-link">La Carte</a>
+      <a href="#avis" class="m-link">Avis</a>
+      <a href="#infos" class="m-link">Accès &amp; Horaires</a>
+      <a href="#reserver" class="btn btn-primary m-cta">Réserver une table</a>
+    </nav>
   </header>
   <main>
     <section class="hero" style="padding-bottom: 0;">
@@ -458,7 +490,7 @@
   </aside>
   <div class="proto-bar" id="protoBar">
     <div class="proto-bar-text"><span id="protoBarText"></span></div>
-    <div class="proto-bar-actions"><button class="proto-cta" id="openCreatorModal">Ce site vous plaît ? Parlons-en</button><button class="proto-close" id="closeProtoBar" aria-label="Masquer">×</button></div>
+    <div class="proto-bar-actions"><a class="proto-cta" id="protoEmailCta" href="#">Ce site vous plaît ? Parlons-en</a><button class="proto-close" id="closeProtoBar" aria-label="Masquer">×</button></div>
   </div>
   <div class="modal-backdrop" id="creatorModal">
     <div class="modal-card">
@@ -471,7 +503,7 @@
     </div>
   </div>
   <script id="demo-config">
-    window.DEMO_CONFIG = {"template": "restaurant", "slug": "sample-bistro-montreal", "business": {"name": "Bistro Le Saint-Laurent", "shortCode": "SL", "tagline": "Cuisine boréale & vins nature", "city": "Montréal, QC", "neighborhood": "Vieux-Montréal", "address": "418 Rue Saint-Paul Ouest, Montréal, QC H2Y 2A7", "parkingNote": "Stationnement public à 120 m · Métro Square-Victoria–OACI (4 min)", "phoneDisplay": "(514) 555-0194", "phoneHref": "+15145550194", "whatsappNumber": "15145550194", "email": "bonjour@bistrosaintlaurent.ca", "mapsUrl": "https://maps.google.com/?q=418+Rue+Saint-Paul+Ouest+Montreal+QC", "currency": "$", "currencyPosition": "after", "locale": "fr-CA", "taxNote": "Taxes en sus (TPS/TVQ)"}, "theme": {"accent": "#B4653E", "accentDark": "#8F4A28"}, "rating": {"score": "4,8", "count": 342, "source": "avis Google"}, "hero": {"headline": "La table de saison,", "headlineItalic": "au rythme du fleuve.", "subtitle": "Produits des fermes québécoises, cuisson sur braise d'érable et carte de vins vivants dans une salle intimiste du Vieux-Montréal.", "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85", "imageAlt": "Salle chaleureuse du Bistro Le Saint-Laurent en soirée"}, "hours": [{"day": 1, "label": "Lundi", "open": null, "close": null, "display": "Fermé"}, {"day": 2, "label": "Mardi", "open": "17:00", "close": "22:30", "display": "17h00 – 22h30"}, {"day": 3, "label": "Mercredi", "open": "17:00", "close": "22:30", "display": "17h00 – 22h30"}, {"day": 4, "label": "Jeudi", "open": "11:30", "close": "23:00", "display": "11h30 – 23h00"}, {"day": 5, "label": "Vendredi", "open": "11:30", "close": "23:30", "display": "11h30 – 23h30"}, {"day": 6, "label": "Samedi", "open": "11:30", "close": "23:30", "display": "11h30 – 23h30"}, {"day": 0, "label": "Dimanche", "open": "11:30", "close": "22:00", "display": "11h30 – 22h00"}], "story": {"eyebrow": "L'ESPRIT DE LA MAISON", "title": "Une cuisine sincère, façonnée par nos producteurs d'ici.", "paragraphs": ["Depuis 2019, le chef Émile Bouchard travaille main dans la main avec les maraîchers de l'Île d'Orléans, les pêcheurs de Gaspésie et les vignerons indépendants. Chaque semaine, la carte évolue selon les arrivages du matin.", "Que vous veniez pour un dîner en tête-à-tête, un souper entre amis autour d'assiettes à partager ou un repas à emporter préparé à la minute, chaque détail est pensé sans prétention."], "quote": "« Un grand plat n'a pas besoin d'artifice : un produit cueilli le matin, une belle braise et le bon verre pour l'accompagner. »", "quoteAuthor": "Émile Bouchard, Chef propriétaire", "highlights": [{"value": "100 %", "label": "Frais & local"}, {"value": "140+", "label": "Références en cave"}, {"value": "20 min", "label": "Prêt à emporter"}], "mainImage": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=85", "insetImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85", "insetCaption": "Salle principale · 46 couverts"}, "menu": {"eyebrow": "LA CARTE D'HIVER", "title": "À table ou à emporter", "subtitle": "Commandez vos plats en ligne pour un retrait sans attente au comptoir, ou réservez votre table en 30 secondes.", "takeawayWait": "Prêt en 20 min", "categories": ["Entrées", "Plats", "Desserts", "Vins & Cocktails"], "items": [{"id": "tartare-omble", "category": "Entrées", "name": "Tartare d'omble chevalier", "price": 21, "description": "Pomme verte croquante, crème fraîche à l'aneth, huile de sapin baumier et pain au levain grillé.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "burrata-courge", "category": "Entrées", "name": "Burrata artisanale & courge rôtie", "price": 19, "description": "Courge butternut glacée au miel de sarrasin, noisettes torréfiées, sauge croustillante.", "tags": ["Végétarien", "Sans gluten"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "os-moelle", "category": "Entrées", "name": "Os à moelle rôti sur braise", "price": 18, "description": "Persillade aux câpres, échalotes confites au cidre de glace, mouillettes de campagne.", "tags": ["Fait maison"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "magret-canard", "category": "Plats", "name": "Magret de canard du Lac-Brome", "price": 38, "description": "Rôti rosé, mousseline de panais fumé, jus corsé aux baies d'argousier et légumes racines.", "tags": ["Signature", "Sans gluten"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "morue-charbonniere", "category": "Plats", "name": "Morue charbonnière glacée au miso", "price": 36, "description": "Bouillon dashi aux champignons sauvages, bok choy braisé et sésame grillé.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "gnocchis-ricotta", "category": "Plats", "name": "Gnocchis de ricotta maison", "price": 29, "description": "Pleurôtes dorés au beurre noisette, parmesan affiné 24 mois et thym citronné.", "tags": ["Végétarien", "Fait maison"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "tarte-erable", "category": "Desserts", "name": "Tarte fine au sirop d'érable & pacanes", "price": 13, "description": "Pâte feuilletée caramélisée, crème glacée à la vanille de Madagascar et fleur de sel.", "tags": ["Signature", "Fait maison"], "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"}, {"id": "mousse-chocolat", "category": "Desserts", "name": "Mousse au chocolat noir 70 %", "price": 12, "description": "Huile d'olive première pression, tuile de sarrasin soufflé et zeste d'orange confit.", "tags": ["Sans gluten"], "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"}, {"id": "cocktail-saint-laurent", "category": "Vins & Cocktails", "name": "Le Saint-Laurent (Cocktail Signature)", "price": 16, "description": "Gin boréal québécois, vermouth blanc sec, sirop de sapin, zeste de pamplemousse.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85"}, {"id": "verre-pinot", "category": "Vins & Cocktails", "name": "Pinot Noir Nature · Domaine des Côtes", "price": 17, "description": "Verre 5 oz · Fruits rouges croquants, finale minérale, non filtré.", "tags": ["Bio"], "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85"}]}, "reservation": {"eyebrow": "RÉSERVATION EN LIGNE", "title": "Réservez votre table en 30 secondes.", "subtitle": "Confirmation immédiate sans carte de crédit. Pour les groupes de plus de 8 personnes, appelez-nous directement pour privatiser le salon.", "slotsLunch": ["11h30", "12h00", "12h30", "13h00", "13h30"], "slotsDinner": ["17h30", "18h00", "18h30", "19h00", "19h30", "20h00", "20h30", "21h00"], "scarceSlots": ["19h30", "20h00"]}, "reviews": [{"author": "Camille Tremblay", "date": "Il y a 2 semaines", "rating": 5, "text": "L'une des meilleures tables du Vieux-Montréal. Le magret de canard est cuit à la perfection, le service est attentionné sans être guindé et l'ambiance lumineuse le soir est magnifique."}, {"author": "Marc-Antoine Gagnon", "date": "Il y a 1 mois", "rating": 5, "text": "On a réservé pour un anniversaire : accueil chaleureux, superbe sélection de vins nature québécois et mention spéciale au tartare d'omble chevalier. On revient sans hésiter."}, {"author": "Sophie Lefebvre", "date": "Il y a 1 mois", "rating": 5, "text": "Déjà testé en salle et à emporter un jeudi soir. Même à emporter, les plats arrivent impeccables et prêts à l'heure exacte. Rapport qualité-prix imbattable dans le quartier."}], "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85", "creator": {"name": "Michel Chesthedly", "role": "Développeur web indépendant", "whatsapp": "15145550199", "email": "michel.chesthedly@gmail.com", "offerNote": "Prototype non commandé · Livraison personnalisée complète en 5 à 7 jours."}};
+    window.DEMO_CONFIG = {"template": "restaurant", "slug": "sample-bistro-montreal", "business": {"name": "Bistro Le Saint-Laurent", "shortCode": "SL", "tagline": "Cuisine boréale & vins nature", "city": "Montréal, QC", "neighborhood": "Vieux-Montréal", "address": "418 Rue Saint-Paul Ouest, Montréal, QC H2Y 2A7", "parkingNote": "Stationnement public à 120 m · Métro Square-Victoria–OACI (4 min)", "phoneDisplay": "(514) 555-0194", "phoneHref": "+15145550194", "whatsappNumber": "15145550194", "email": "bonjour@bistrosaintlaurent.ca", "mapsUrl": "https://maps.google.com/?q=418+Rue+Saint-Paul+Ouest+Montreal+QC", "currency": "$", "currencyPosition": "after", "locale": "fr-CA", "taxNote": "Taxes en sus (TPS/TVQ)"}, "theme": {"accent": "#B4653E", "accentDark": "#8F4A28"}, "rating": {"score": "4,8", "count": 342, "source": "avis Google"}, "hero": {"headline": "La table de saison,", "headlineItalic": "au rythme du fleuve.", "subtitle": "Produits des fermes québécoises, cuisson sur braise d'érable et carte de vins vivants dans une salle intimiste du Vieux-Montréal.", "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85", "imageAlt": "Salle chaleureuse du Bistro Le Saint-Laurent en soirée"}, "hours": [{"day": 1, "label": "Lundi", "open": null, "close": null, "display": "Fermé"}, {"day": 2, "label": "Mardi", "open": "17:00", "close": "22:30", "display": "17h00 – 22h30"}, {"day": 3, "label": "Mercredi", "open": "17:00", "close": "22:30", "display": "17h00 – 22h30"}, {"day": 4, "label": "Jeudi", "open": "11:30", "close": "23:00", "display": "11h30 – 23h00"}, {"day": 5, "label": "Vendredi", "open": "11:30", "close": "23:30", "display": "11h30 – 23h30"}, {"day": 6, "label": "Samedi", "open": "11:30", "close": "23:30", "display": "11h30 – 23h30"}, {"day": 0, "label": "Dimanche", "open": "11:30", "close": "22:00", "display": "11h30 – 22h00"}], "story": {"eyebrow": "L'ESPRIT DE LA MAISON", "title": "Une cuisine sincère, façonnée par nos producteurs d'ici.", "paragraphs": ["Depuis 2019, le chef Émile Bouchard travaille main dans la main avec les maraîchers de l'Île d'Orléans, les pêcheurs de Gaspésie et les vignerons indépendants. Chaque semaine, la carte évolue selon les arrivages du matin.", "Que vous veniez pour un dîner en tête-à-tête, un souper entre amis autour d'assiettes à partager ou un repas à emporter préparé à la minute, chaque détail est pensé sans prétention."], "quote": "« Un grand plat n'a pas besoin d'artifice : un produit cueilli le matin, une belle braise et le bon verre pour l'accompagner. »", "quoteAuthor": "Émile Bouchard, Chef propriétaire", "highlights": [{"value": "100 %", "label": "Frais & local"}, {"value": "140+", "label": "Références en cave"}, {"value": "20 min", "label": "Prêt à emporter"}], "mainImage": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=85", "insetImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85", "insetCaption": "Salle principale · 46 couverts"}, "menu": {"eyebrow": "LA CARTE D'HIVER", "title": "À table ou à emporter", "subtitle": "Commandez vos plats en ligne pour un retrait sans attente au comptoir, ou réservez votre table en 30 secondes.", "takeawayWait": "Prêt en 20 min", "categories": ["Entrées", "Plats", "Desserts", "Vins & Cocktails"], "items": [{"id": "tartare-omble", "category": "Entrées", "name": "Tartare d'omble chevalier", "price": 21, "description": "Pomme verte croquante, crème fraîche à l'aneth, huile de sapin baumier et pain au levain grillé.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "burrata-courge", "category": "Entrées", "name": "Burrata artisanale & courge rôtie", "price": 19, "description": "Courge butternut glacée au miel de sarrasin, noisettes torréfiées, sauge croustillante.", "tags": ["Végétarien", "Sans gluten"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "os-moelle", "category": "Entrées", "name": "Os à moelle rôti sur braise", "price": 18, "description": "Persillade aux câpres, échalotes confites au cidre de glace, mouillettes de campagne.", "tags": ["Fait maison"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "magret-canard", "category": "Plats", "name": "Magret de canard du Lac-Brome", "price": 38, "description": "Rôti rosé, mousseline de panais fumé, jus corsé aux baies d'argousier et légumes racines.", "tags": ["Signature", "Sans gluten"], "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"}, {"id": "morue-charbonniere", "category": "Plats", "name": "Morue charbonnière glacée au miso", "price": 36, "description": "Bouillon dashi aux champignons sauvages, bok choy braisé et sésame grillé.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "gnocchis-ricotta", "category": "Plats", "name": "Gnocchis de ricotta maison", "price": 29, "description": "Pleurôtes dorés au beurre noisette, parmesan affiné 24 mois et thym citronné.", "tags": ["Végétarien", "Fait maison"], "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"}, {"id": "tarte-erable", "category": "Desserts", "name": "Tarte fine au sirop d'érable & pacanes", "price": 13, "description": "Pâte feuilletée caramélisée, crème glacée à la vanille de Madagascar et fleur de sel.", "tags": ["Signature", "Fait maison"], "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"}, {"id": "mousse-chocolat", "category": "Desserts", "name": "Mousse au chocolat noir 70 %", "price": 12, "description": "Huile d'olive première pression, tuile de sarrasin soufflé et zeste d'orange confit.", "tags": ["Sans gluten"], "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"}, {"id": "cocktail-saint-laurent", "category": "Vins & Cocktails", "name": "Le Saint-Laurent (Cocktail Signature)", "price": 16, "description": "Gin boréal québécois, vermouth blanc sec, sirop de sapin, zeste de pamplemousse.", "tags": ["Signature"], "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85"}, {"id": "verre-pinot", "category": "Vins & Cocktails", "name": "Pinot Noir Nature · Domaine des Côtes", "price": 17, "description": "Verre 5 oz · Fruits rouges croquants, finale minérale, non filtré.", "tags": ["Bio"], "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85"}]}, "reservation": {"eyebrow": "RÉSERVATION EN LIGNE", "title": "Réservez votre table en 30 secondes.", "subtitle": "Confirmation immédiate sans carte de crédit. Pour les groupes de plus de 8 personnes, appelez-nous directement pour privatiser le salon.", "slotsLunch": ["11h30", "12h00", "12h30", "13h00", "13h30"], "slotsDinner": ["17h30", "18h00", "18h30", "19h00", "19h30", "20h00", "20h30", "21h00"], "scarceSlots": ["19h30", "20h00"]}, "reviews": [{"author": "Camille Tremblay", "date": "Il y a 2 semaines", "rating": 5, "text": "L'une des meilleures tables du Vieux-Montréal. Le magret de canard est cuit à la perfection, le service est attentionné sans être guindé et l'ambiance lumineuse le soir est magnifique."}, {"author": "Marc-Antoine Gagnon", "date": "Il y a 1 mois", "rating": 5, "text": "On a réservé pour un anniversaire : accueil chaleureux, superbe sélection de vins nature québécois et mention spéciale au tartare d'omble chevalier. On revient sans hésiter."}, {"author": "Sophie Lefebvre", "date": "Il y a 1 mois", "rating": 5, "text": "Déjà testé en salle et à emporter un jeudi soir. Même à emporter, les plats arrivent impeccables et prêts à l'heure exacte. Rapport qualité-prix imbattable dans le quartier."}], "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85", "creator": {"name": "Michel Chesthedly", "role": "Développeur web indépendant", "whatsapp": "", "email": "michesthedly@gmail.com", "offerNote": "Prototype non commandé · Livraison personnalisée complète en 5 à 7 jours."}};
   </script>
   <script>
     (function () {
@@ -491,7 +523,7 @@
       heroImg.alt = cfg.hero.imageAlt || cfg.business.name;
       document.getElementById("heroTitle").innerHTML = cfg.hero.headline + "<br/><em>" + cfg.hero.headlineItalic + "</em>";
       document.getElementById("heroSub").textContent = cfg.hero.subtitle;
-      document.getElementById("heroRatingText").textContent = cfg.rating.score + " ★ · " + cfg.rating.count + " " + cfg.rating.source;
+      document.getElementById("heroRatingText").textContent = (cfg.rating && cfg.rating.score) ? (cfg.rating.score + " ★ · " + cfg.rating.count + " " + cfg.rating.source) : ((cfg.rating && cfg.rating.label) || "Vos avis Google · prêts à connecter");
       document.getElementById("heroAddress").textContent = cfg.business.address;
       var heroPhone = document.getElementById("heroPhone");
       heroPhone.textContent = cfg.business.phoneDisplay;
@@ -685,8 +717,8 @@
         setResStep(3);
       });
       document.getElementById("resetResBtn").addEventListener("click", function () { setResStep(1); });
-      document.getElementById("reviewsScoreBig").textContent = cfg.rating.score;
-      document.getElementById("reviewsCountText").textContent = "Basé sur " + cfg.rating.count + " " + cfg.rating.source;
+      document.getElementById("reviewsScoreBig").textContent = (cfg.rating && cfg.rating.score) ? cfg.rating.score : "★";
+      document.getElementById("reviewsCountText").textContent = (cfg.rating && cfg.rating.score) ? ("Basé sur " + cfg.rating.count + " " + cfg.rating.source) : ((cfg.rating && cfg.rating.label) || "Emplacement prévu pour vos vrais avis Google");
       var starSvg = "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>";
       document.getElementById("reviewsGrid").innerHTML = cfg.reviews.map(function (r) {
         return "<article class=\"review-card reveal\"><div><div class=\"review-stars\">" + starSvg.repeat(r.rating || 5) + "</div><p class=\"review-text\">« " + r.text + " »</p></div><div class=\"review-author\"><strong>" + r.author + "</strong><span>" + r.date + " · Google</span></div></article>";
@@ -709,16 +741,36 @@
       document.getElementById("footerContact").textContent = cfg.business.phoneDisplay + " · " + cfg.business.email;
       document.getElementById("protoBarText").innerHTML = "Concept interactif préparé spécialement pour <strong>" + cfg.business.name + "</strong> · Prototype non commandé";
       document.getElementById("closeProtoBar").addEventListener("click", function () { document.getElementById("protoBar").style.display = "none"; });
+      var protoMailto = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web - " + cfg.business.name);
+      var protoCtaEl = document.getElementById("protoEmailCta");
+      if (protoCtaEl) protoCtaEl.href = protoMailto;
       var creatorModal = document.getElementById("creatorModal");
-      document.getElementById("openCreatorModal").addEventListener("click", function () { creatorModal.classList.add("open"); });
-      document.getElementById("closeCreatorModal").addEventListener("click", function () { creatorModal.classList.remove("open"); });
-      creatorModal.addEventListener("click", function (e) { if (e.target === creatorModal) creatorModal.classList.remove("open"); });
+      var closeCBtn = document.getElementById("closeCreatorModal");
+      if (closeCBtn) closeCBtn.addEventListener("click", function () { creatorModal.classList.remove("open"); });
+      if (creatorModal) creatorModal.addEventListener("click", function (e) { if (e.target === creatorModal) creatorModal.classList.remove("open"); });
       document.getElementById("creatorName").textContent = cfg.creator.name;
       document.getElementById("creatorRole").textContent = cfg.creator.role;
       document.getElementById("creatorOfferText").textContent = cfg.creator.offerNote;
-      var creatorMsg = "Bonjour " + cfg.creator.name + ", j'ai vu le prototype créé pour " + cfg.business.name + " et j'aimerais en discuter.";
-      document.getElementById("creatorWaLink").href = "https://wa.me/" + cfg.creator.whatsapp + "?text=" + encodeURIComponent(creatorMsg);
-      document.getElementById("creatorEmailLink").href = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web — " + cfg.business.name);
+      var waEl = document.getElementById("creatorWaLink");
+      if (waEl) waEl.style.display = "none";
+      var emailEl = document.getElementById("creatorEmailLink");
+      if (emailEl) { emailEl.href = protoMailto; emailEl.className = "btn btn-primary"; }
+      var mobBtn = document.getElementById("mobileMenuBtn");
+      var mobPanel = document.getElementById("mobileNavPanel");
+      if (mobBtn && mobPanel) {
+        mobBtn.addEventListener("click", function () {
+          var open = mobPanel.classList.toggle("open");
+          document.getElementById("siteHeader").classList.toggle("menu-open", open);
+          mobBtn.setAttribute("aria-expanded", String(open));
+        });
+        mobPanel.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobPanel.classList.remove("open");
+            document.getElementById("siteHeader").classList.remove("menu-open");
+            mobBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
       var header = document.getElementById("siteHeader");
       function onScroll() { header.classList.toggle("scrolled", window.scrollY > 40); }
       window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
