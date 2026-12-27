@@ -57,7 +57,7 @@
       position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 10px 0; flex-wrap: nowrap; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 10px 24px; flex-wrap: nowrap; box-sizing: border-box; }
     .brand { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; overflow: hidden; }
     .brand-name { font-family: var(--display); font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -239,7 +239,7 @@
         display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
         background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); padding: 10px 14px; border-top: 1px solid var(--border);
       }
-      .header-inner { min-height: 58px; padding: 8px 0; gap: 8px; }
+      .header-inner { min-height: 58px; padding: 8px 18px; gap: 8px; box-sizing: border-box; }
       .header-actions { gap: 6px; flex-shrink: 0; }
       .header-actions .open-callback-btn { padding: 8px 11px !important; font-size: 0.76rem !important; white-space: nowrap; }
       .brand-name { font-size: 0.94rem; line-height: 1.15; }
