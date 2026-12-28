@@ -419,7 +419,7 @@
   <!-- Honest Prototype Floating Bar -->
   <div class="proto-bar" id="protoBar">
     <span id="protoBarText" style="color:rgba(255,255,255,0.82);"></span>
-    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;"><a class="proto-cta" id="protoEmailCta" href="#">Ce site vous plaît ? Parlons-en</a><button class="proto-close" id="closeProtoBar">×</button></div>
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;"><a class="proto-cta" id="protoEmailCta" href="mailto:michesthedly@gmail.com">Ce site vous plaît ? Parlons-en</a><button class="proto-close" id="closeProtoBar">×</button></div>
   </div>
   <div class="modal-backdrop" id="creatorModal">
     <div class="modal-card">
@@ -437,6 +437,11 @@
   <script>
     (function () {
       var cfg = window.DEMO_CONFIG; if (!cfg) return;
+      /* fix-reveal-cta: wire the "interested" CTA immediately so a later script error can never leave it inert */
+      (function () {
+        var c = document.getElementById("protoEmailCta");
+        if (c && cfg.creator && cfg.creator.email) c.href = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web - " + ((cfg.business && cfg.business.name) || ""));
+      })();
       if (cfg.theme && cfg.theme.accent) document.documentElement.style.setProperty("--accent", cfg.theme.accent);
       if (cfg.theme && cfg.theme.accentDark) document.documentElement.style.setProperty("--accent-dark", cfg.theme.accentDark);
       document.title = cfg.business.name + " — " + cfg.business.trade;
@@ -569,7 +574,7 @@
       requestAnimationFrame(function () { syncBeforeImgWidth(); setSlider(52); });
       /* Services Grid */
       document.getElementById("servicesGrid").innerHTML = cfg.servicesList.map(function (s) {
-        var bullets = s.bullets.map(function (b) { return "<li>" + checkSvg + "<span>" + b + "</span></li>"; }).join("");
+        var bullets = (Array.isArray(s.bullets) ? s.bullets : []).map(function (b) { return "<li>" + checkSvg + "<span>" + b + "</span></li>"; }).join("");
         return "<article class=\"service-card reveal\"><img class=\"service-img\" src=\"" + s.image + "\" alt=\"" + s.title + "\" loading=\"eager\" /><div class=\"service-body\"><div class=\"service-top\"><span class=\"service-num\">" + s.num + "</span><span class=\"service-price\">À partir de " + s.startingPrice + "</span></div><h3>" + s.title + "</h3><p>" + s.desc + "</p><ul class=\"service-bullets\">" + bullets + "</ul><a href=\"#devis\" class=\"btn btn-outline jump-est\" data-est=\"" + s.estimatorId + "\" style=\"margin-top:auto; width:100%;\">Estimer ce projet →</a></div></article>";
       }).join("");
       document.querySelectorAll(".jump-est").forEach(function (a) {
@@ -650,6 +655,24 @@
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
       }, { threshold: 0.08 });
       document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+      window.__revealReady = true;
+    })();
+  </script>
+  <script>
+    /* fix-reveal-cta: safety net. If the main script failed before starting the scroll-reveal observer,
+       make every section visible and make sure the "interested" CTA points to the contact e-mail. */
+    (function () {
+      function rescue() {
+        if (window.__revealReady) return;
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+        var c = document.getElementById("protoEmailCta");
+        var cfg = window.DEMO_CONFIG;
+        if (c && cfg && cfg.creator && cfg.creator.email && (c.getAttribute("href") || "#") === "#") {
+          c.href = "mailto:" + cfg.creator.email + "?subject=" + encodeURIComponent("Prototype site web - " + ((cfg.business && cfg.business.name) || ""));
+        }
+      }
+      if (document.readyState === "complete") setTimeout(rescue, 300);
+      else window.addEventListener("load", function () { setTimeout(rescue, 300); });
     })();
   </script>
 </body>
