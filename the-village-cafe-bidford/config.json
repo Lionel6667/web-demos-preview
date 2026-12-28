@@ -1,0 +1,282 @@
+{
+  "template": "restaurant",
+  "slug": "the-village-cafe-bidford",
+  "business": {
+    "name": "The Village Cafe",
+    "shortCode": "VC",
+    "tagline": "Family friendly independent café · coffee, sandwiches & cakes",
+    "city": "Bidford",
+    "neighborhood": "Bidford",
+    "address": "48 High Street, Bidford, United Kingdom",
+    "parkingNote": "Opening hours, real menu and directions to be personalized with your exact information.",
+    "phoneDisplay": "",
+    "phoneHref": "",
+    "whatsappNumber": "",
+    "email": "bidfordvillagecafe@gmail.com",
+    "mapsUrl": "https://maps.google.com/?q=The%20Village%20Cafe%2048%20High%20Street%2C%20Bidford%2C%20United%20Kingdom",
+    "currency": "£",
+    "currencyPosition": "before",
+    "locale": "en-GB",
+    "taxNote": "Sample prices for illustration only"
+  },
+  "theme": {
+    "accent": "#B8532A",
+    "accentDark": "#8E3D1C"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real Google reviews · ready to be displayed here"
+  },
+  "hero": {
+    "headline": "The Village Cafe,",
+    "headlineItalic": "your table in Bidford.",
+    "subtitle": "Family friendly independent café · coffee, sandwiches & cakes — Interactive prototype with a filterable menu, takeaway ordering and online booking on mobile.",
+    "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "The Village Cafe, Bidford"
+  },
+  "hours": [
+    {
+      "day": 1,
+      "label": "Monday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 2,
+      "label": "Tuesday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 3,
+      "label": "Wednesday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 4,
+      "label": "Thursday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 5,
+      "label": "Friday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 6,
+      "label": "Saturday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    },
+    {
+      "day": 0,
+      "label": "Sunday",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7:30 AM – 4:00 PM (to be confirmed)"
+    }
+  ],
+  "story": {
+    "eyebrow": "THE SPIRIT OF THE HOUSE",
+    "title": "A modern showcase worthy of your kitchen.",
+    "paragraphs": [
+      "This introduction is temporary sample text to illustrate the layout for The Village Cafe in Bidford.",
+      "If you like this prototype, we replace it with your real story, your photos of dishes and your official menu within a few days."
+    ],
+    "quote": "“Every section of this page — story, photos, dishes, prices and opening hours — will be fully tailored to your business.”",
+    "quoteAuthor": "Customizable prototype · The Village Cafe",
+    "highlights": [
+      {
+        "value": "100%",
+        "label": "Mobile & fast"
+      },
+      {
+        "value": "30 sec",
+        "label": "Booking"
+      },
+      {
+        "value": "1 click",
+        "label": "Ordering"
+      }
+    ],
+    "mainImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
+    "insetImage": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85",
+    "insetCaption": "The Village Cafe · Bidford"
+  },
+  "menu": {
+    "eyebrow": "SAMPLE INTERACTIVE MENU",
+    "title": "Dine in or take away",
+    "subtitle": "Sample dishes and prices only — we will add your real menu and photos once you approve.",
+    "takeawayWait": "Ready in 20 min",
+    "categories": [
+      "Breakfast",
+      "Lunch",
+      "Bakes & Cakes",
+      "Coffee & Tea"
+    ],
+    "items": [
+      {
+        "id": "fry",
+        "category": "Breakfast",
+        "name": "Full breakfast (sample)",
+        "price": 10.2,
+        "description": "Eggs, bacon, sausage, beans, tomato and toast.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "porridge",
+        "category": "Breakfast",
+        "name": "Porridge with berries (sample)",
+        "price": 5.1,
+        "description": "Creamy porridge topped with fresh berries and honey.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "toastie",
+        "category": "Lunch",
+        "name": "Toasted sandwich (sample)",
+        "price": 6.4,
+        "description": "Ham and cheese, chicken or vegetarian filling.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "soup",
+        "category": "Lunch",
+        "name": "Soup of the day & brown bread (sample)",
+        "price": 5.95,
+        "description": "Homemade soup with fresh brown bread.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "scone",
+        "category": "Bakes & Cakes",
+        "name": "Freshly baked scone (sample)",
+        "price": 3.0,
+        "description": "Served with butter and jam.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "traybake",
+        "category": "Bakes & Cakes",
+        "name": "Homemade tray-bake (sample)",
+        "price": 3.2,
+        "description": "Ask about today's tray-bakes.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "cake",
+        "category": "Bakes & Cakes",
+        "name": "Slice of cake (sample)",
+        "price": 3.6,
+        "description": "Daily selection of homemade cakes.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "coffee",
+        "category": "Coffee & Tea",
+        "name": "Cappuccino (sample)",
+        "price": 3.05,
+        "description": "Espresso with steamed milk and foam.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "tea",
+        "category": "Coffee & Tea",
+        "name": "Pot of tea (sample)",
+        "price": 2.55,
+        "description": "Served with milk.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "ONLINE BOOKING",
+    "title": "Book your table in 30 seconds.",
+    "subtitle": "Your customers choose the date, party size and time slot straight from their phone.",
+    "slotsLunch": [
+      "8:00 AM",
+      "9:00 AM",
+      "10:00 AM",
+      "11:30 AM",
+      "12:30 PM"
+    ],
+    "slotsDinner": [
+      "5:00 PM",
+      "5:30 PM",
+      "6:00 PM",
+      "6:30 PM",
+      "7:00 PM",
+      "7:30 PM"
+    ],
+    "scarceSlots": [
+      "6:30 PM"
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Your best Google or Facebook customer reviews will be showcased here to reassure future visitors from the very first second."
+    },
+    {
+      "author": "Sample review #2",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Showing real, verified testimonials right next to the booking button naturally increases the number of tables booked."
+    },
+    {
+      "author": "Sample review #3",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "You freely choose which reviews to highlight, and we connect the direct link to your Google listing."
+    }
+  ],
+  "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85",
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for The Village Cafe. Just send me an email if you would like it customized with your real photos, dishes and opening hours."
+  },
+  "lang": "en"
+}
