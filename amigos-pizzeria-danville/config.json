@@ -1,0 +1,271 @@
+{
+  "template": "restaurant",
+  "slug": "amigos-pizzeria-danville",
+  "business": {
+    "name": "Amigos Pizzeria & Mexican Restaurant",
+    "shortCode": "AP",
+    "tagline": "Authentic Italian & Mexican food and pizza",
+    "city": "Danville, PA",
+    "neighborhood": "Danville",
+    "address": "468 Mill Street, Danville, PA, United States",
+    "parkingNote": "Opening hours, real menu and directions to be personalized with your exact information.",
+    "phoneDisplay": "+1 570-275-9200",
+    "phoneHref": "+15702759200",
+    "whatsappNumber": "15702759200",
+    "email": "",
+    "mapsUrl": "https://maps.google.com/?q=Amigos%20Pizzeria%20%26%20Mexican%20Restaurant%20468%20Mill%20Street%2C%20Danville%2C%20PA%2C%20United%20States",
+    "currency": "$",
+    "currencyPosition": "before",
+    "locale": "en-US",
+    "taxNote": "Sample prices for illustration only"
+  },
+  "theme": {
+    "accent": "#B8532A",
+    "accentDark": "#8E3D1C"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real Google reviews · ready to be displayed here"
+  },
+  "hero": {
+    "headline": "Amigos Pizzeria & Mexican Restaurant,",
+    "headlineItalic": "your table in Danville.",
+    "subtitle": "Authentic Italian & Mexican food and pizza — Interactive prototype with a filterable menu, takeaway ordering and online booking on mobile.",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "Amigos Pizzeria & Mexican Restaurant, Danville, PA"
+  },
+  "hours": [
+    {
+      "day": 1,
+      "label": "Monday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 2,
+      "label": "Tuesday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 3,
+      "label": "Wednesday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 4,
+      "label": "Thursday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 5,
+      "label": "Friday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 6,
+      "label": "Saturday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 0,
+      "label": "Sunday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    }
+  ],
+  "story": {
+    "eyebrow": "THE SPIRIT OF THE HOUSE",
+    "title": "A modern showcase worthy of your kitchen.",
+    "paragraphs": [
+      "This introduction is temporary sample text to illustrate the layout for Amigos Pizzeria & Mexican Restaurant in Danville, PA.",
+      "If you like this prototype, we replace it with your real story, your photos of dishes and your official menu within a few days."
+    ],
+    "quote": "“Every section of this page — story, photos, dishes, prices and opening hours — will be fully tailored to your business.”",
+    "quoteAuthor": "Customizable prototype · Amigos Pizzeria & Mexican Restaurant",
+    "highlights": [
+      {
+        "value": "100%",
+        "label": "Mobile & fast"
+      },
+      {
+        "value": "30 sec",
+        "label": "Booking"
+      },
+      {
+        "value": "1 click",
+        "label": "Ordering"
+      }
+    ],
+    "mainImage": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=85",
+    "insetImage": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85",
+    "insetCaption": "Amigos Pizzeria & Mexican Restaurant · Danville, PA"
+  },
+  "menu": {
+    "eyebrow": "SAMPLE INTERACTIVE MENU",
+    "title": "Dine in or take away",
+    "subtitle": "Sample dishes and prices only — we will add your real menu and photos once you approve.",
+    "takeawayWait": "Ready in 20 min",
+    "categories": [
+      "Pizza",
+      "Mexican",
+      "Italian",
+      "Sides & Desserts"
+    ],
+    "items": [
+      {
+        "id": "cheese-pizza",
+        "category": "Pizza",
+        "name": "Cheese pizza, large (sample)",
+        "price": 14.0,
+        "description": "Tomato sauce, mozzarella and oregano.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "pepperoni",
+        "category": "Pizza",
+        "name": "Pepperoni pizza, large (sample)",
+        "price": 16.0,
+        "description": "Tomato sauce, mozzarella and pepperoni.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "taco",
+        "category": "Mexican",
+        "name": "Tacos, 3 pieces (sample)",
+        "price": 11.0,
+        "description": "Seasoned beef or chicken, lettuce, cheese and salsa.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "burrito",
+        "category": "Mexican",
+        "name": "Burrito (sample)",
+        "price": 12.0,
+        "description": "Rice, beans, meat, cheese and salsa in a flour tortilla.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "spaghetti",
+        "category": "Italian",
+        "name": "Spaghetti & meatballs (sample)",
+        "price": 13.0,
+        "description": "Spaghetti, homemade meatballs and marinara.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "lasagna",
+        "category": "Italian",
+        "name": "Lasagna (sample)",
+        "price": 14.0,
+        "description": "Layers of pasta, beef, ricotta and mozzarella.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "wings",
+        "category": "Sides & Desserts",
+        "name": "Wings, 10 pieces (sample)",
+        "price": 12.0,
+        "description": "Crispy wings with your choice of sauce.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "cannoli",
+        "category": "Sides & Desserts",
+        "name": "Cannoli (sample)",
+        "price": 5.0,
+        "description": "Crisp shell filled with sweet ricotta cream.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "ONLINE BOOKING",
+    "title": "Book your table in 30 seconds.",
+    "subtitle": "Your customers choose the date, party size and time slot straight from their phone.",
+    "slotsLunch": [
+      "8:00 AM",
+      "9:00 AM",
+      "10:00 AM",
+      "11:30 AM",
+      "12:30 PM"
+    ],
+    "slotsDinner": [
+      "5:00 PM",
+      "5:30 PM",
+      "6:00 PM",
+      "6:30 PM",
+      "7:00 PM",
+      "7:30 PM"
+    ],
+    "scarceSlots": [
+      "6:30 PM"
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Your best Google or Facebook customer reviews will be showcased here to reassure future visitors from the very first second."
+    },
+    {
+      "author": "Sample review #2",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Showing real, verified testimonials right next to the booking button naturally increases the number of tables booked."
+    },
+    {
+      "author": "Sample review #3",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "You freely choose which reviews to highlight, and we connect the direct link to your Google listing."
+    }
+  ],
+  "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85",
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for Amigos Pizzeria & Mexican Restaurant. Just send me an email if you would like it customized with your real photos, dishes and opening hours."
+  },
+  "lang": "en"
+}

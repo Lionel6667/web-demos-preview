@@ -1,0 +1,271 @@
+{
+  "template": "restaurant",
+  "slug": "homestead-restaurant-biggar",
+  "business": {
+    "name": "Homestead Restaurant",
+    "shortCode": "HR",
+    "tagline": "For the love of good food",
+    "city": "Biggar, SK",
+    "neighborhood": "Biggar",
+    "address": "902 Main St, Biggar, SK, Canada",
+    "parkingNote": "Opening hours, real menu and directions to be personalized with your exact information.",
+    "phoneDisplay": "+1 306-948-5656",
+    "phoneHref": "+13069485656",
+    "whatsappNumber": "13069485656",
+    "email": "homesteadbiggar902@gmail.com",
+    "mapsUrl": "https://maps.google.com/?q=Homestead%20Restaurant%20902%20Main%20St%2C%20Biggar%2C%20SK%2C%20Canada",
+    "currency": "CAD",
+    "currencyPosition": "after",
+    "locale": "en-CA",
+    "taxNote": "Sample prices for illustration only"
+  },
+  "theme": {
+    "accent": "#B8532A",
+    "accentDark": "#8E3D1C"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real Google reviews · ready to be displayed here"
+  },
+  "hero": {
+    "headline": "Homestead Restaurant,",
+    "headlineItalic": "your table in Biggar.",
+    "subtitle": "For the love of good food — Interactive prototype with a filterable menu, takeaway ordering and online booking on mobile.",
+    "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "Homestead Restaurant, Biggar, SK"
+  },
+  "hours": [
+    {
+      "day": 1,
+      "label": "Monday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 2,
+      "label": "Tuesday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 3,
+      "label": "Wednesday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 4,
+      "label": "Thursday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 5,
+      "label": "Friday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 6,
+      "label": "Saturday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    },
+    {
+      "day": 0,
+      "label": "Sunday",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7:00 AM – 8:00 PM (to be confirmed)"
+    }
+  ],
+  "story": {
+    "eyebrow": "THE SPIRIT OF THE HOUSE",
+    "title": "A modern showcase worthy of your kitchen.",
+    "paragraphs": [
+      "This introduction is temporary sample text to illustrate the layout for Homestead Restaurant in Biggar, SK.",
+      "If you like this prototype, we replace it with your real story, your photos of dishes and your official menu within a few days."
+    ],
+    "quote": "“Every section of this page — story, photos, dishes, prices and opening hours — will be fully tailored to your business.”",
+    "quoteAuthor": "Customizable prototype · Homestead Restaurant",
+    "highlights": [
+      {
+        "value": "100%",
+        "label": "Mobile & fast"
+      },
+      {
+        "value": "30 sec",
+        "label": "Booking"
+      },
+      {
+        "value": "1 click",
+        "label": "Ordering"
+      }
+    ],
+    "mainImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
+    "insetImage": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85",
+    "insetCaption": "Homestead Restaurant · Biggar, SK"
+  },
+  "menu": {
+    "eyebrow": "SAMPLE INTERACTIVE MENU",
+    "title": "Dine in or take away",
+    "subtitle": "Sample dishes and prices only — we will add your real menu and photos once you approve.",
+    "takeawayWait": "Ready in 20 min",
+    "categories": [
+      "Breakfast",
+      "Mains",
+      "Sandwiches & Burgers",
+      "Desserts"
+    ],
+    "items": [
+      {
+        "id": "eggs-benny",
+        "category": "Breakfast",
+        "name": "Eggs Benedict (sample)",
+        "price": 15.5,
+        "description": "Poached eggs and ham on an English muffin, hollandaise sauce.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "breakfast-platter",
+        "category": "Breakfast",
+        "name": "Big breakfast (sample)",
+        "price": 17.0,
+        "description": "Eggs, bacon, sausage, hash browns, beans and toast.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "french-toast",
+        "category": "Breakfast",
+        "name": "French toast with berries (sample)",
+        "price": 12.25,
+        "description": "Thick-cut brioche, cinnamon, fresh berries and syrup.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "roast",
+        "category": "Mains",
+        "name": "Roast beef dinner (sample)",
+        "price": 22.0,
+        "description": "Slow-roasted beef, mashed potatoes, vegetables and gravy.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "fish-chips",
+        "category": "Mains",
+        "name": "Fish & chips (sample)",
+        "price": 20.75,
+        "description": "Beer-battered fish, fries, tartar sauce and coleslaw.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "burger",
+        "category": "Sandwiches & Burgers",
+        "name": "House burger & fries (sample)",
+        "price": 17.5,
+        "description": "Beef patty, cheese, lettuce, tomato and house sauce.",
+        "tags": [
+          "Homemade"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "soup-sandwich",
+        "category": "Sandwiches & Burgers",
+        "name": "Soup & sandwich combo (sample)",
+        "price": 14.25,
+        "description": "Soup of the day with half a sandwich.",
+        "tags": [
+          "Sample"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "cheesecake",
+        "category": "Desserts",
+        "name": "Cheesecake (sample)",
+        "price": 7.75,
+        "description": "Creamy cheesecake with berry topping.",
+        "tags": [
+          "Popular"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "ONLINE BOOKING",
+    "title": "Book your table in 30 seconds.",
+    "subtitle": "Your customers choose the date, party size and time slot straight from their phone.",
+    "slotsLunch": [
+      "8:00 AM",
+      "9:00 AM",
+      "10:00 AM",
+      "11:30 AM",
+      "12:30 PM"
+    ],
+    "slotsDinner": [
+      "5:00 PM",
+      "5:30 PM",
+      "6:00 PM",
+      "6:30 PM",
+      "7:00 PM",
+      "7:30 PM"
+    ],
+    "scarceSlots": [
+      "6:30 PM"
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Your best Google or Facebook customer reviews will be showcased here to reassure future visitors from the very first second."
+    },
+    {
+      "author": "Sample review #2",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "Showing real, verified testimonials right next to the booking button naturally increases the number of tables booked."
+    },
+    {
+      "author": "Sample review #3",
+      "date": "Space reserved for your real reviews",
+      "rating": 5,
+      "text": "You freely choose which reviews to highlight, and we connect the direct link to your Google listing."
+    }
+  ],
+  "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85",
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for Homestead Restaurant. Just send me an email if you would like it customized with your real photos, dishes and opening hours."
+  },
+  "lang": "en"
+}

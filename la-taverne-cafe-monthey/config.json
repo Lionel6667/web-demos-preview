@@ -1,0 +1,283 @@
+{
+  "template": "restaurant",
+  "slug": "la-taverne-cafe-monthey",
+  "business": {
+    "name": "La Taverne Café",
+    "shortCode": "TC",
+    "tagline": "Café-restaurant & brunch au cœur de Monthey",
+    "city": "Monthey",
+    "neighborhood": "Monthey",
+    "address": "16 Place Centrale, Monthey, Suisse",
+    "parkingNote": "Horaires, carte réelle et accès à personnaliser avec vos informations exactes.",
+    "phoneDisplay": "+41 24 471 54 66",
+    "phoneHref": "+41244715466",
+    "whatsappNumber": "41244715466",
+    "email": "lataverne.monthey@gmail.com",
+    "mapsUrl": "https://maps.google.com/?q=La%20Taverne%20Caf%C3%A9%2016%20Place%20Centrale%2C%20Monthey%2C%20Suisse",
+    "currency": "CHF",
+    "currencyPosition": "after",
+    "locale": "fr-CH",
+    "taxNote": "Exemples de prix indicatifs"
+  },
+  "theme": {
+    "accent": "#B8532A",
+    "accentDark": "#8E3D1C"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Vos vrais avis Google · prêts à afficher ici"
+  },
+  "hero": {
+    "headline": "La Taverne Café,",
+    "headlineItalic": "votre table à Monthey.",
+    "subtitle": "Café-restaurant & brunch au cœur de Monthey — Prototype interactif avec carte filtrable, commande à emporter et réservation en ligne sur mobile.",
+    "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "La Taverne Café, Monthey"
+  },
+  "hours": [
+    {
+      "day": 1,
+      "label": "Lundi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 2,
+      "label": "Mardi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 3,
+      "label": "Mercredi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 4,
+      "label": "Jeudi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 5,
+      "label": "Vendredi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 6,
+      "label": "Samedi",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    },
+    {
+      "day": 0,
+      "label": "Dimanche",
+      "open": "07:30",
+      "close": "16:00",
+      "display": "7h30 – 16h00 (à confirmer)"
+    }
+  ],
+  "story": {
+    "eyebrow": "L'ESPRIT DE LA MAISON",
+    "title": "Une vitrine moderne à la hauteur de votre cuisine.",
+    "paragraphs": [
+      "Ce texte de présentation est un exemple temporaire pour illustrer la mise en page de La Taverne Café à Monthey.",
+      "Si ce prototype vous plaît, nous le remplaçons par votre vraie histoire, vos photos et votre carte officielle en quelques jours."
+    ],
+    "quote": "« Chaque section de cette page — histoire, photos, plats, prix et horaires — sera adaptée à 100 % à votre établissement. »",
+    "quoteAuthor": "Prototype personnalisable · La Taverne Café",
+    "highlights": [
+      {
+        "value": "100 %",
+        "label": "Mobile & rapide"
+      },
+      {
+        "value": "30 sec",
+        "label": "Réservation"
+      },
+      {
+        "value": "1 clic",
+        "label": "Commande"
+      }
+    ],
+    "mainImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
+    "insetImage": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85",
+    "insetCaption": "La Taverne Café · Monthey"
+  },
+  "menu": {
+    "eyebrow": "EXEMPLE DE CARTE INTERACTIVE",
+    "title": "À table ou à emporter",
+    "subtitle": "Plats et tarifs d'illustration uniquement — nous intégrerons votre vraie carte et vos photos dès validation.",
+    "takeawayWait": "Prêt en 20 min",
+    "categories": [
+      "Petit-déjeuner & brunch",
+      "Plats du jour",
+      "Salades & snacks",
+      "Desserts & boissons"
+    ],
+    "items": [
+      {
+        "id": "croissant",
+        "category": "Petit-déjeuner & brunch",
+        "name": "Café & croissant (exemple)",
+        "price": 6.5,
+        "description": "Café au choix et croissant au beurre.",
+        "tags": [
+          "Exemple"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "brunch",
+        "category": "Petit-déjeuner & brunch",
+        "name": "Brunch de la taverne (exemple)",
+        "price": 24.0,
+        "description": "Œufs, charcuterie, fromage, pain frais, jus et café.",
+        "tags": [
+          "Populaire"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "oeufs",
+        "category": "Petit-déjeuner & brunch",
+        "name": "Œufs au plat & rösti (exemple)",
+        "price": 16.0,
+        "description": "Œufs au plat, rösti doré et salade.",
+        "tags": [
+          "Maison"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "plat-jour",
+        "category": "Plats du jour",
+        "name": "Plat du jour (exemple)",
+        "price": 22.0,
+        "description": "Suggestion du jour selon le marché.",
+        "tags": [
+          "Exemple"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "burger",
+        "category": "Plats du jour",
+        "name": "Burger maison & frites (exemple)",
+        "price": 21.0,
+        "description": "Steak de bœuf, fromage, salade et frites.",
+        "tags": [
+          "Populaire"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "salade",
+        "category": "Salades & snacks",
+        "name": "Salade mêlée (exemple)",
+        "price": 15.0,
+        "description": "Mesclun, tomates, œuf et vinaigrette maison.",
+        "tags": [
+          "Maison"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "croque",
+        "category": "Salades & snacks",
+        "name": "Croque-monsieur & salade (exemple)",
+        "price": 14.0,
+        "description": "Jambon, fromage fondu et salade.",
+        "tags": [
+          "Exemple"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "tarte",
+        "category": "Desserts & boissons",
+        "name": "Tarte du jour (exemple)",
+        "price": 6.5,
+        "description": "Tarte maison selon la saison.",
+        "tags": [
+          "Populaire"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "cafe",
+        "category": "Desserts & boissons",
+        "name": "Café crème (exemple)",
+        "price": 4.5,
+        "description": "Café et lait chaud.",
+        "tags": [
+          "Maison"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "RÉSERVATION EN LIGNE",
+    "title": "Réservez votre table en 30 secondes.",
+    "subtitle": "Vos clients choisissent la date, le nombre de couverts et le créneau directement depuis leur téléphone.",
+    "slotsLunch": [
+      "11h45",
+      "12h00",
+      "12h30",
+      "13h00",
+      "13h30"
+    ],
+    "slotsDinner": [
+      "18h00",
+      "18h30",
+      "19h00",
+      "19h30",
+      "20h00",
+      "20h30",
+      "21h00"
+    ],
+    "scarceSlots": [
+      "19h30",
+      "20h00"
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Exemple d'avis #1",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Vos meilleurs avis clients Google ou Facebook seront mis en valeur ici pour rassurer vos futurs visiteurs dès la première seconde."
+    },
+    {
+      "author": "Exemple d'avis #2",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Afficher de vrais témoignages vérifiés directement à côté du bouton de réservation augmente naturellement le nombre de tables réservées."
+    },
+    {
+      "author": "Exemple d'avis #3",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Vous choisissez librement les avis à mettre en avant et nous connectons le lien direct vers votre fiche Google."
+    }
+  ],
+  "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85",
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Développeur web indépendant",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Prototype non commandé et sans engagement préparé pour La Taverne Café. Envoyez-moi un simple e-mail si vous souhaitez le personnaliser avec vos vraies photos, plats et horaires."
+  }
+}
