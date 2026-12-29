@@ -1,0 +1,265 @@
+{
+  "template": "service-local",
+  "slug": "liams-painting-service-mallow",
+  "business": {
+    "name": "Liam’s Painting Service",
+    "trade": "Painting & Decorating",
+    "city": "Mallow",
+    "address": "Mallow, Ireland",
+    "phoneDisplay": "+353 87 757 1515",
+    "phoneHref": "+353877571515",
+    "whatsappNumber": "353877571515",
+    "email": "painterliammckillop@gmail.com",
+    "hours": "Opening hours to be confirmed",
+    "currency": "€",
+    "currencyPosition": "before",
+    "locale": "en-IE"
+  },
+  "theme": {
+    "accent": "#2F6B46",
+    "accentDark": "#204D31"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real customer reviews can be displayed here."
+  },
+  "hero": {
+    "badge": "Painting & Decorating · Mallow",
+    "headline": "Painting & Decorating in Mallow.",
+    "subtitle": "Painting & power washing in Mallow. Interactive prototype with sample services and prices.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "Liam’s Painting Service — Painting & Decorating in Mallow",
+    "floatingStatValue": "30 sec",
+    "floatingStatLabel": "Quick online estimate",
+    "trustPoints": [
+      "Painting & power washing in Mallow",
+      "Local service in Mallow",
+      "Contact the business directly"
+    ]
+  },
+  "trustBar": [
+    {
+      "value": "30 sec",
+      "label": "Sample estimate calculator"
+    },
+    {
+      "value": "100%",
+      "label": "Mobile friendly"
+    },
+    {
+      "value": "Direct",
+      "label": "Contact by phone or email"
+    },
+    {
+      "value": "Mallow",
+      "label": "Service area"
+    }
+  ],
+  "serviceAreas": [
+    "Mallow",
+    "Surrounding areas",
+    "Residential",
+    "Commercial"
+  ],
+  "estimator": {
+    "eyebrow": "SAMPLE ESTIMATE CALCULATOR",
+    "title": "Explore an estimate in 30 seconds.",
+    "subtitle": "Illustrative price ranges only — replace them with your actual services and prices.",
+    "services": [
+      {
+        "id": "interior",
+        "name": "Interior painting",
+        "desc": "Walls, ceilings and trim for homes",
+        "baseMin": 1000,
+        "baseMax": 2400
+      },
+      {
+        "id": "exterior",
+        "name": "Exterior painting",
+        "desc": "Preparation and protective finishes for exterior surfaces",
+        "baseMin": 1900,
+        "baseMax": 4300
+      },
+      {
+        "id": "commercial",
+        "name": "Commercial painting",
+        "desc": "Refreshing offices, shops and other commercial spaces",
+        "baseMin": 2400,
+        "baseMax": 4800
+      },
+      {
+        "id": "prepare",
+        "name": "Surface preparation",
+        "desc": "Repairing, sanding and preparing surfaces before painting",
+        "baseMin": 400,
+        "baseMax": 1000
+      }
+    ],
+    "scopes": [
+      {
+        "id": "small",
+        "label": "Small project",
+        "mult": 1
+      },
+      {
+        "id": "medium",
+        "label": "Standard project",
+        "mult": 1.45
+      },
+      {
+        "id": "large",
+        "label": "Large project",
+        "mult": 2.1
+      },
+      {
+        "id": "custom",
+        "label": "Custom project",
+        "mult": 2.8
+      }
+    ],
+    "finishes": [
+      {
+        "id": "essentiel",
+        "label": "Essential",
+        "sub": "Practical and economical",
+        "mult": 1
+      },
+      {
+        "id": "confort",
+        "label": "Standard",
+        "sub": "Balanced materials and finish",
+        "mult": 1.2
+      },
+      {
+        "id": "premium",
+        "label": "Premium",
+        "sub": "Higher-end materials",
+        "mult": 1.45
+      }
+    ],
+    "timelines": [
+      {
+        "id": "urgent",
+        "label": "Priority",
+        "mult": 1.08
+      },
+      {
+        "id": "soon",
+        "label": "Within a month",
+        "mult": 1
+      },
+      {
+        "id": "flexible",
+        "label": "Flexible",
+        "mult": 0.96
+      }
+    ]
+  },
+  "beforeAfter": {
+    "eyebrow": "SAMPLE BEFORE / AFTER",
+    "title": "Show your completed projects.",
+    "subtitle": "Illustrative photos only — your own project photos would replace them.",
+    "projects": [
+      {
+        "id": "proj1",
+        "title": "Sample project 1 · Mallow",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+      },
+      {
+        "id": "proj2",
+        "title": "Sample project 2 · Mallow",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85"
+      }
+    ]
+  },
+  "servicesList": [
+    {
+      "num": "01",
+      "estimatorId": "interior",
+      "title": "Interior painting",
+      "startingPrice": "From €1,000 (sample)",
+      "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Walls, ceilings and trim for homes",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "02",
+      "estimatorId": "exterior",
+      "title": "Exterior painting",
+      "startingPrice": "From €1,900 (sample)",
+      "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Preparation and protective finishes for exterior surfaces",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "03",
+      "estimatorId": "commercial",
+      "title": "Commercial painting",
+      "startingPrice": "From €2,400 (sample)",
+      "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Refreshing offices, shops and other commercial spaces",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "project": "Painting & Decorating · Mallow",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #2",
+      "project": "Painting & Decorating · Mallow",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #3",
+      "project": "Painting & Decorating · Mallow",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these estimates final?",
+      "a": "No. This calculator shows sample prices only. Contact the business for an actual quote."
+    },
+    {
+      "q": "Which areas do you cover?",
+      "a": "Liam’s Painting Service is based in Mallow. The service area can be customized."
+    },
+    {
+      "q": "Can this website be customized?",
+      "a": "Yes. Services, photos and prices can all be replaced with the business's own information."
+    },
+    {
+      "q": "How can I get in touch?",
+      "a": "Contact Liam’s Painting Service directly by phone or email."
+    }
+  ],
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for Liam’s Painting Service. Email me if you would like it customized with your real photos, services and prices."
+  },
+  "lang": "en"
+}

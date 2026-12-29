@@ -1,0 +1,265 @@
+{
+  "template": "service-local",
+  "slug": "zen-landscaping-parakai",
+  "business": {
+    "name": "Zen Landscaping",
+    "trade": "Landscaping & Gardening",
+    "city": "Parakai",
+    "address": "9 Mary Keane Lane, Parakai, New Zealand",
+    "phoneDisplay": "+64 21 257 2130",
+    "phoneHref": "+64212572130",
+    "whatsappNumber": "64212572130",
+    "email": "zenlandscapingnz@gmail.com",
+    "hours": "Opening hours to be confirmed",
+    "currency": "NZD",
+    "currencyPosition": "after",
+    "locale": "en-NZ"
+  },
+  "theme": {
+    "accent": "#2F6B46",
+    "accentDark": "#204D31"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real customer reviews can be displayed here."
+  },
+  "hero": {
+    "badge": "Landscaping & Gardening · Parakai",
+    "headline": "Landscaping & Gardening in Parakai.",
+    "subtitle": "Landscaping, decks & fences. Interactive prototype with sample services and prices.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "Zen Landscaping — Landscaping & Gardening in Parakai",
+    "floatingStatValue": "30 sec",
+    "floatingStatLabel": "Quick online estimate",
+    "trustPoints": [
+      "Landscaping, decks & fences",
+      "Local service in Parakai",
+      "Contact the business directly"
+    ]
+  },
+  "trustBar": [
+    {
+      "value": "30 sec",
+      "label": "Sample estimate calculator"
+    },
+    {
+      "value": "100%",
+      "label": "Mobile friendly"
+    },
+    {
+      "value": "Direct",
+      "label": "Contact by phone or email"
+    },
+    {
+      "value": "Parakai",
+      "label": "Service area"
+    }
+  ],
+  "serviceAreas": [
+    "Parakai",
+    "Surrounding areas",
+    "Residential",
+    "Commercial"
+  ],
+  "estimator": {
+    "eyebrow": "SAMPLE ESTIMATE CALCULATOR",
+    "title": "Explore an estimate in 30 seconds.",
+    "subtitle": "Illustrative price ranges only — replace them with your actual services and prices.",
+    "services": [
+      {
+        "id": "garden",
+        "name": "Garden maintenance",
+        "desc": "Lawn care, trimming and seasonal garden cleanup",
+        "baseMin": 300,
+        "baseMax": 800
+      },
+      {
+        "id": "land",
+        "name": "Landscaping & planting",
+        "desc": "Garden design, planting and outdoor improvements",
+        "baseMin": 1500,
+        "baseMax": 4000
+      },
+      {
+        "id": "deck",
+        "name": "Decks & patios",
+        "desc": "Construction of outdoor decks and paved seating areas",
+        "baseMin": 2000,
+        "baseMax": 5000
+      },
+      {
+        "id": "fence",
+        "name": "Fencing",
+        "desc": "Installation and replacement of garden fences",
+        "baseMin": 800,
+        "baseMax": 2500
+      }
+    ],
+    "scopes": [
+      {
+        "id": "small",
+        "label": "Small project",
+        "mult": 1
+      },
+      {
+        "id": "medium",
+        "label": "Standard project",
+        "mult": 1.45
+      },
+      {
+        "id": "large",
+        "label": "Large project",
+        "mult": 2.1
+      },
+      {
+        "id": "custom",
+        "label": "Custom project",
+        "mult": 2.8
+      }
+    ],
+    "finishes": [
+      {
+        "id": "essentiel",
+        "label": "Essential",
+        "sub": "Practical and economical",
+        "mult": 1
+      },
+      {
+        "id": "confort",
+        "label": "Standard",
+        "sub": "Balanced materials and finish",
+        "mult": 1.2
+      },
+      {
+        "id": "premium",
+        "label": "Premium",
+        "sub": "Higher-end materials",
+        "mult": 1.45
+      }
+    ],
+    "timelines": [
+      {
+        "id": "urgent",
+        "label": "Priority",
+        "mult": 1.08
+      },
+      {
+        "id": "soon",
+        "label": "Within a month",
+        "mult": 1
+      },
+      {
+        "id": "flexible",
+        "label": "Flexible",
+        "mult": 0.96
+      }
+    ]
+  },
+  "beforeAfter": {
+    "eyebrow": "SAMPLE BEFORE / AFTER",
+    "title": "Show your completed projects.",
+    "subtitle": "Illustrative photos only — your own project photos would replace them.",
+    "projects": [
+      {
+        "id": "proj1",
+        "title": "Sample project 1 · Parakai",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+      },
+      {
+        "id": "proj2",
+        "title": "Sample project 2 · Parakai",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85"
+      }
+    ]
+  },
+  "servicesList": [
+    {
+      "num": "01",
+      "estimatorId": "garden",
+      "title": "Garden maintenance",
+      "startingPrice": "From 300 NZD (sample)",
+      "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Lawn care, trimming and seasonal garden cleanup",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "02",
+      "estimatorId": "land",
+      "title": "Landscaping & planting",
+      "startingPrice": "From 1,500 NZD (sample)",
+      "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Garden design, planting and outdoor improvements",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "03",
+      "estimatorId": "deck",
+      "title": "Decks & patios",
+      "startingPrice": "From 2,000 NZD (sample)",
+      "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Construction of outdoor decks and paved seating areas",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "project": "Landscaping & Gardening · Parakai",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #2",
+      "project": "Landscaping & Gardening · Parakai",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #3",
+      "project": "Landscaping & Gardening · Parakai",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these estimates final?",
+      "a": "No. This calculator shows sample prices only. Contact the business for an actual quote."
+    },
+    {
+      "q": "Which areas do you cover?",
+      "a": "Zen Landscaping is based in Parakai. The service area can be customized."
+    },
+    {
+      "q": "Can this website be customized?",
+      "a": "Yes. Services, photos and prices can all be replaced with the business's own information."
+    },
+    {
+      "q": "How can I get in touch?",
+      "a": "Contact Zen Landscaping directly by phone or email."
+    }
+  ],
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for Zen Landscaping. Email me if you would like it customized with your real photos, services and prices."
+  },
+  "lang": "en"
+}

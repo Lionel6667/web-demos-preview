@@ -1,0 +1,265 @@
+{
+  "template": "service-local",
+  "slug": "gm-roofing-kilwinning",
+  "business": {
+    "name": "GM Roofing",
+    "trade": "Roofing & Gutters",
+    "city": "Kilwinning",
+    "address": "Kilwinning, United Kingdom",
+    "phoneDisplay": "+44 7880 752916",
+    "phoneHref": "+447880752916",
+    "whatsappNumber": "447880752916",
+    "email": "gmroofing82@gmail.com",
+    "hours": "Opening hours to be confirmed",
+    "currency": "£",
+    "currencyPosition": "before",
+    "locale": "en-GB"
+  },
+  "theme": {
+    "accent": "#2F6B46",
+    "accentDark": "#204D31"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Your real customer reviews can be displayed here."
+  },
+  "hero": {
+    "badge": "Roofing & Gutters · Kilwinning",
+    "headline": "Roofing & Gutters in Kilwinning.",
+    "subtitle": "Fascia, soffits, gutters & flat roofing. Interactive prototype with sample services and prices.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "GM Roofing — Roofing & Gutters in Kilwinning",
+    "floatingStatValue": "30 sec",
+    "floatingStatLabel": "Quick online estimate",
+    "trustPoints": [
+      "Fascia, soffits, gutters & flat roofing",
+      "Local service in Kilwinning",
+      "Contact the business directly"
+    ]
+  },
+  "trustBar": [
+    {
+      "value": "30 sec",
+      "label": "Sample estimate calculator"
+    },
+    {
+      "value": "100%",
+      "label": "Mobile friendly"
+    },
+    {
+      "value": "Direct",
+      "label": "Contact by phone or email"
+    },
+    {
+      "value": "Kilwinning",
+      "label": "Service area"
+    }
+  ],
+  "serviceAreas": [
+    "Kilwinning",
+    "Surrounding areas",
+    "Residential",
+    "Commercial"
+  ],
+  "estimator": {
+    "eyebrow": "SAMPLE ESTIMATE CALCULATOR",
+    "title": "Explore an estimate in 30 seconds.",
+    "subtitle": "Illustrative price ranges only — replace them with your actual services and prices.",
+    "services": [
+      {
+        "id": "gutters",
+        "name": "Gutters & downpipes",
+        "desc": "Installation and replacement of gutters and downpipes",
+        "baseMin": 500,
+        "baseMax": 1300
+      },
+      {
+        "id": "fascia",
+        "name": "Fascia & soffits",
+        "desc": "Roof edge cladding and finishing",
+        "baseMin": 1000,
+        "baseMax": 2400
+      },
+      {
+        "id": "flat",
+        "name": "Flat roofing",
+        "desc": "Rubber flat roof installation and replacement",
+        "baseMin": 2100,
+        "baseMax": 4700
+      },
+      {
+        "id": "repair",
+        "name": "Roof repairs",
+        "desc": "Inspection and local roof repairs",
+        "baseMin": 300,
+        "baseMax": 800
+      }
+    ],
+    "scopes": [
+      {
+        "id": "small",
+        "label": "Small project",
+        "mult": 1
+      },
+      {
+        "id": "medium",
+        "label": "Standard project",
+        "mult": 1.45
+      },
+      {
+        "id": "large",
+        "label": "Large project",
+        "mult": 2.1
+      },
+      {
+        "id": "custom",
+        "label": "Custom project",
+        "mult": 2.8
+      }
+    ],
+    "finishes": [
+      {
+        "id": "essentiel",
+        "label": "Essential",
+        "sub": "Practical and economical",
+        "mult": 1
+      },
+      {
+        "id": "confort",
+        "label": "Standard",
+        "sub": "Balanced materials and finish",
+        "mult": 1.2
+      },
+      {
+        "id": "premium",
+        "label": "Premium",
+        "sub": "Higher-end materials",
+        "mult": 1.45
+      }
+    ],
+    "timelines": [
+      {
+        "id": "urgent",
+        "label": "Priority",
+        "mult": 1.08
+      },
+      {
+        "id": "soon",
+        "label": "Within a month",
+        "mult": 1
+      },
+      {
+        "id": "flexible",
+        "label": "Flexible",
+        "mult": 0.96
+      }
+    ]
+  },
+  "beforeAfter": {
+    "eyebrow": "SAMPLE BEFORE / AFTER",
+    "title": "Show your completed projects.",
+    "subtitle": "Illustrative photos only — your own project photos would replace them.",
+    "projects": [
+      {
+        "id": "proj1",
+        "title": "Sample project 1 · Kilwinning",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+      },
+      {
+        "id": "proj2",
+        "title": "Sample project 2 · Kilwinning",
+        "meta": "Space reserved for your real project photos",
+        "beforeImg": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        "afterImg": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85"
+      }
+    ]
+  },
+  "servicesList": [
+    {
+      "num": "01",
+      "estimatorId": "gutters",
+      "title": "Gutters & downpipes",
+      "startingPrice": "From £500 (sample)",
+      "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Installation and replacement of gutters and downpipes",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "02",
+      "estimatorId": "fascia",
+      "title": "Fascia & soffits",
+      "startingPrice": "From £1,000 (sample)",
+      "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Roof edge cladding and finishing",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    },
+    {
+      "num": "03",
+      "estimatorId": "flat",
+      "title": "Flat roofing",
+      "startingPrice": "From £2,100 (sample)",
+      "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85",
+      "desc": "Rubber flat roof installation and replacement",
+      "bullets": [
+        "Sample service",
+        "Prices to be confirmed with the business"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Sample review #1",
+      "project": "Roofing & Gutters · Kilwinning",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #2",
+      "project": "Roofing & Gutters · Kilwinning",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    },
+    {
+      "author": "Sample review #3",
+      "project": "Roofing & Gutters · Kilwinning",
+      "date": "Space reserved for your real reviews",
+      "text": "Your real Google or Facebook customer reviews would appear here."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these estimates final?",
+      "a": "No. This calculator shows sample prices only. Contact the business for an actual quote."
+    },
+    {
+      "q": "Which areas do you cover?",
+      "a": "GM Roofing is based in Kilwinning. The service area can be customized."
+    },
+    {
+      "q": "Can this website be customized?",
+      "a": "Yes. Services, photos and prices can all be replaced with the business's own information."
+    },
+    {
+      "q": "How can I get in touch?",
+      "a": "Contact GM Roofing directly by phone or email."
+    }
+  ],
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Independent web developer",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Unsolicited prototype, no commitment, prepared for GM Roofing. Email me if you would like it customized with your real photos, services and prices."
+  },
+  "lang": "en"
+}

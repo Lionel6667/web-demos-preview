@@ -1,0 +1,250 @@
+{
+  "template": "restaurant",
+  "slug": "lebistrot-ans-ans",
+  "business": {
+    "name": "leBistrot Ans",
+    "shortCode": "LA",
+    "tagline": "Brunch et dîner conviviaux à Ans",
+    "city": "Ans",
+    "neighborhood": "Ans",
+    "address": "Rue de l’yser 390, Ans, Belgique",
+    "parkingNote": "Horaires, carte réelle et accès à personnaliser avec vos informations exactes.",
+    "phoneDisplay": "+32 496 34 51 55",
+    "phoneHref": "+32496345155",
+    "whatsappNumber": "32496345155",
+    "email": "lebistrotans@gmail.com",
+    "mapsUrl": "https://maps.google.com/?q=leBistrot%20Ans%20Rue%20de%20l%E2%80%99yser%20390%2C%20Ans%2C%20Belgique",
+    "currency": "€",
+    "currencyPosition": "after",
+    "locale": "fr-BE",
+    "taxNote": "Exemples de prix indicatifs"
+  },
+  "theme": {
+    "accent": "#B8532A",
+    "accentDark": "#8E3D1C"
+  },
+  "rating": {
+    "score": "",
+    "count": 0,
+    "source": "",
+    "label": "Vos vrais avis Google · prêts à afficher ici"
+  },
+  "hero": {
+    "headline": "leBistrot Ans,",
+    "headlineItalic": "votre table à Ans.",
+    "subtitle": "Brunch et dîner conviviaux à Ans — Prototype interactif avec carte filtrable, commande à emporter et réservation en ligne sur mobile.",
+    "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=85",
+    "imageAlt": "leBistrot Ans, Ans"
+  },
+  "hours": [
+    {
+      "day": 1,
+      "label": "Lundi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 2,
+      "label": "Mardi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 3,
+      "label": "Mercredi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 4,
+      "label": "Jeudi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 5,
+      "label": "Vendredi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 6,
+      "label": "Samedi",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    },
+    {
+      "day": 0,
+      "label": "Dimanche",
+      "open": "07:00",
+      "close": "20:00",
+      "display": "7h00 – 20h00 (à confirmer)"
+    }
+  ],
+  "story": {
+    "eyebrow": "L'ESPRIT DE LA MAISON",
+    "title": "Une vitrine moderne à la hauteur de votre cuisine.",
+    "paragraphs": [
+      "Ce texte de présentation est un exemple temporaire pour illustrer la mise en page de leBistrot Ans à Ans.",
+      "Si ce prototype vous plaît, nous le remplaçons par votre vraie histoire, vos photos et votre carte officielle en quelques jours."
+    ],
+    "quote": "« Chaque section de cette page — histoire, photos, plats, prix et horaires — sera adaptée à 100 % à votre établissement. »",
+    "quoteAuthor": "Prototype personnalisable · leBistrot Ans",
+    "highlights": [
+      {
+        "value": "100 %",
+        "label": "Mobile & rapide"
+      },
+      {
+        "value": "30 sec",
+        "label": "Réservation"
+      },
+      {
+        "value": "1 clic",
+        "label": "Commande"
+      }
+    ],
+    "mainImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
+    "insetImage": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85",
+    "insetCaption": "leBistrot Ans · Ans"
+  },
+  "menu": {
+    "eyebrow": "EXEMPLE DE CARTE INTERACTIVE",
+    "title": "À table ou à emporter",
+    "subtitle": "Plats et tarifs d'illustration uniquement — nous intégrerons votre vraie carte et vos photos dès validation.",
+    "takeawayWait": "Prêt en 20 min",
+    "categories": [
+      "Entrées",
+      "Plats belges",
+      "Boulets & grillades",
+      "Desserts"
+    ],
+    "items": [
+      {
+        "id": "croquettes",
+        "category": "Entrées",
+        "name": "Croquettes aux crevettes grises (exemple)",
+        "price": 14.4,
+        "description": "Croquettes maison, crevettes grises de la mer du Nord, citron.",
+        "tags": [
+          "Exemple"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "tomate-crevettes",
+        "category": "Entrées",
+        "name": "Tomate-crevettes (exemple)",
+        "price": 12.6,
+        "description": "Tomate creuse garnie de crevettes grises et de mayonnaise maison.",
+        "tags": [
+          "Populaire"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "carbonnade",
+        "category": "Plats belges",
+        "name": "Carbonnade flamande à la bière brune (exemple)",
+        "price": 18.9,
+        "description": "Bœuf mijoté à la bière, pain d'épices, frites fraîches.",
+        "tags": [
+          "Maison"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "vol-au-vent",
+        "category": "Plats belges",
+        "name": "Vol-au-vent maison, frites (exemple)",
+        "price": 17.1,
+        "description": "Poulet, boulettes, champignons et sauce crémeuse.",
+        "tags": [
+          "Exemple"
+        ],
+        "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "boulets",
+        "category": "Boulets & grillades",
+        "name": "Boulets liégeois sauce lapin, frites (exemple)",
+        "price": 16.2,
+        "description": "Boulets faits maison, sauce aigre-douce au sirop de Liège.",
+        "tags": [
+          "Populaire"
+        ],
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "id": "dame-blanche",
+        "category": "Desserts",
+        "name": "Dame blanche (exemple)",
+        "price": 7.2,
+        "description": "Glace vanille, chocolat chaud et crème fraîche.",
+        "tags": [
+          "Maison"
+        ],
+        "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "RÉSERVATION EN LIGNE",
+    "title": "Réservez votre table en 30 secondes.",
+    "subtitle": "Vos clients choisissent la date, le nombre de couverts et le créneau directement depuis leur téléphone.",
+    "slotsLunch": [
+      "11h45",
+      "12h00",
+      "12h30",
+      "13h00",
+      "13h30"
+    ],
+    "slotsDinner": [
+      "18h00",
+      "18h30",
+      "19h00",
+      "19h30",
+      "20h00",
+      "20h30",
+      "21h00"
+    ],
+    "scarceSlots": [
+      "19h30",
+      "20h00"
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Exemple d'avis #1",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Vos meilleurs avis clients Google ou Facebook seront mis en valeur ici pour rassurer vos futurs visiteurs dès la première seconde."
+    },
+    {
+      "author": "Exemple d'avis #2",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Afficher de vrais témoignages vérifiés directement à côté du bouton de réservation augmente naturellement le nombre de tables réservées."
+    },
+    {
+      "author": "Exemple d'avis #3",
+      "date": "Espace réservé à vos vrais avis",
+      "rating": 5,
+      "text": "Vous choisissez librement les avis à mettre en avant et nous connectons le lien direct vers votre fiche Google."
+    }
+  ],
+  "locationImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85",
+  "creator": {
+    "name": "Michel Chesthedly",
+    "role": "Développeur web indépendant",
+    "whatsapp": "",
+    "email": "michesthedly@gmail.com",
+    "offerNote": "Prototype non commandé et sans engagement préparé pour leBistrot Ans. Envoyez-moi un simple e-mail si vous souhaitez le personnaliser avec vos vraies photos, plats et horaires."
+  }
+}
